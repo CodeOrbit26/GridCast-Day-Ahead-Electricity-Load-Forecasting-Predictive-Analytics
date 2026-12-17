@@ -3,7 +3,8 @@ services:
     name: day-ahead-load-forecaster-api
     runtime: python
     plan: free
-    buildCommand: python -m pip install --upgrade pip && python -m pip install -r backend/requirements.txt
+    # Python runtime is pinned via root .python-version (3.11.8) + PYTHON_VERSION=3.11.8
+    buildCommand: python -m pip install -r backend/requirements.txt
     startCommand: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --workers 1
     healthCheckPath: /api/health
     envVars:

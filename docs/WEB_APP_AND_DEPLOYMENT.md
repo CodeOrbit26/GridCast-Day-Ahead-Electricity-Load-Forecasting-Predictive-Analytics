@@ -79,10 +79,12 @@ Measured directly on macOS CPython `3.11.8` + `scikit-learn 1.9.1`:
 
 ### A. Backend Deployment on Render ([`render.yaml`](../render.yaml))
 1. Connect this repository to **Render -> Blueprint** (auto-detects `render.yaml`) or create a Python **Web Service**:
-   - **Build Command:** `python -m pip install --upgrade pip && python -m pip install -r backend/requirements.txt`
+   - **Python Version:** `3.11.8` (pinned via root [`.python-version`](../.python-version) and `PYTHON_VERSION=3.11.8` so serialized `scikit-learn==1.9.1` `.joblib` artifacts load without `InconsistentVersionWarning` or tree `TypeError`)
+   - **Build Command:** `python -m pip install -r backend/requirements.txt`
    - **Start Command:** `python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --workers 1`
    - **Health Check Path:** `/api/health`
    - **Environment Variables:** `PYTHON_VERSION=3.11.8`, `PYTHONPATH=.`, `CORS_ORIGINS=https://<your-vercel-app>.vercel.app`, `CORS_ORIGIN_REGEX=^https://[a-zA-Z0-9-]+\.vercel\.app$`, `FORECAST_RATE_LIMIT_PER_MIN=25`, `MAX_CONCURRENT_INFERENCES=2`
+   - **Dashboard Override Check:** If you created the service manually in Render instead of via Blueprint, verify in **Settings -> Build & Deploy** and **Environment** that no manual override sets a newer Python version (e.g. `3.14.x`) or custom build/start command.
    - **Security & Resource Protections:** Read-only analytics (`GET /api/*`) are publicly accessible for dashboard visitors; `POST /api/forecast` enforces per-client-IP sliding-window rate limiting (`HTTP 429` + `Retry-After`), bounded inference concurrency (`Semaphore(2)`), capped forecast file retention (`60` latest runs), strict Pydantic date/model allowlists, sanitized HTTP error messages (no host paths), and security response headers (`X-Content-Type-Options`, `X-Frame-Options`).
    - **Worker Sizing Note:** Keep `--workers 1` on `512 MB` Starter/Free instances so lazy model caching stays safely within RAM limits; upgrade to Standard (`2 GB` RAM) for multi-worker concurrency. Note that ephemeral container disks on Render Free reset persisted `reports/forecasts/` files on restart unless a persistent disk is attached.
 
