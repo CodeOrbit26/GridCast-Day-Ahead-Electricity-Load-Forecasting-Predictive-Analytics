@@ -3,15 +3,21 @@
 from __future__ import annotations
 
 import os
+import sys
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import AsyncIterator
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from backend.app.api.routes import router
-from backend.app.services.model_registry import MODEL_REGISTRY
+from backend.app.api.routes import router  # noqa: E402
+from backend.app.services.model_registry import MODEL_REGISTRY  # noqa: E402
 
 
 @asynccontextmanager

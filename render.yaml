@@ -3,12 +3,14 @@ services:
     name: day-ahead-load-forecaster-api
     runtime: python
     plan: free
-    buildCommand: pip install --upgrade pip && pip install -r backend/requirements.txt && pip install --no-deps -e .
-    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    buildCommand: python -m pip install --upgrade pip && python -m pip install -r backend/requirements.txt
+    startCommand: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --workers 1
     healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
         value: "3.11.8"
+      - key: PYTHONPATH
+        value: "."
       - key: CORS_ORIGINS
         value: "http://localhost:5173"
       - key: CORS_ORIGIN_REGEX
