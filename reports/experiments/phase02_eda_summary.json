@@ -1,0 +1,1277 @@
+{
+  "overall_distribution": {
+    "total_grid_hours": 26304,
+    "observed_hours": 26252,
+    "imputed_hours": 52,
+    "mean_mw": 410.09,
+    "std_mw": 89.54,
+    "min_mw": 169.4,
+    "q05_mw": 237.6,
+    "q25_mw": 362.3,
+    "median_mw": 418.5,
+    "q75_mw": 471.6,
+    "q95_mw": 544.6,
+    "q99_mw": 592.55,
+    "max_mw": 675.0,
+    "iqr_mw": 109.3,
+    "skewness": -0.366,
+    "excess_kurtosis": -0.256,
+    "overall_load_factor": 0.6075,
+    "peak_to_min_ratio": 3.985
+  },
+  "trend_and_growth": {
+    "yearly_observed_stats": {
+      "2023": {
+        "count": 8733,
+        "mean_mw": 390.83,
+        "std_mw": 83.79,
+        "min_mw": 169.4,
+        "max_mw": 604.2
+      },
+      "2024": {
+        "count": 8774,
+        "mean_mw": 409.67,
+        "std_mw": 87.65,
+        "min_mw": 188.6,
+        "max_mw": 631.6
+      },
+      "2025": {
+        "count": 8745,
+        "mean_mw": 429.73,
+        "std_mw": 92.72,
+        "min_mw": 192.2,
+        "max_mw": 675.0
+      }
+    },
+    "yoy_mean_growth_2023_to_2024_pct": 4.82,
+    "yoy_mean_growth_2024_to_2025_pct": 4.9,
+    "overall_mean_growth_2023_to_2025_pct": 9.95,
+    "daily_mean_min_mw": 277.62,
+    "daily_mean_max_mw": 555.82,
+    "daily_load_factor_mean": 0.7644,
+    "daily_load_factor_min": 0.6564,
+    "daily_load_factor_max": 0.885,
+    "daily_day_over_day_abs_change_mean_mw": 13.87
+  },
+  "weekly_summary": {
+    "weekday_non_holiday_mean_mw": 415.73,
+    "weekend_non_holiday_mean_mw": 398.51,
+    "saturday_non_holiday_mean_mw": 407.15,
+    "sunday_non_holiday_mean_mw": 389.92,
+    "saturday_vs_weekday_pct": -2.07,
+    "sunday_vs_weekday_pct": -6.21,
+    "weekend_vs_weekday_pct": -4.14
+  },
+  "weekly_profile": {
+    "0": {
+      "day_name": "Monday",
+      "count": 3763,
+      "mean_mw": 414.76,
+      "std_mw": 89.91,
+      "q25_mw": 367.45,
+      "median_mw": 424.4,
+      "q75_mw": 477.8,
+      "min_mw": 193.8,
+      "max_mw": 675.0
+    },
+    "1": {
+      "day_name": "Tuesday",
+      "count": 3753,
+      "mean_mw": 415.24,
+      "std_mw": 90.83,
+      "q25_mw": 368.3,
+      "median_mw": 423.1,
+      "q75_mw": 478.9,
+      "min_mw": 177.8,
+      "max_mw": 650.5
+    },
+    "2": {
+      "day_name": "Wednesday",
+      "count": 3765,
+      "mean_mw": 414.63,
+      "std_mw": 90.49,
+      "q25_mw": 365.6,
+      "median_mw": 424.8,
+      "q75_mw": 478.1,
+      "min_mw": 194.2,
+      "max_mw": 674.7
+    },
+    "3": {
+      "day_name": "Thursday",
+      "count": 3736,
+      "mean_mw": 413.95,
+      "std_mw": 89.41,
+      "q25_mw": 366.7,
+      "median_mw": 421.4,
+      "q75_mw": 473.9,
+      "min_mw": 190.6,
+      "max_mw": 647.3
+    },
+    "4": {
+      "day_name": "Friday",
+      "count": 3731,
+      "mean_mw": 415.76,
+      "std_mw": 89.61,
+      "q25_mw": 370.6,
+      "median_mw": 423.9,
+      "q75_mw": 477.45,
+      "min_mw": 196.1,
+      "max_mw": 646.3
+    },
+    "5": {
+      "day_name": "Saturday",
+      "count": 3741,
+      "mean_mw": 406.14,
+      "std_mw": 88.35,
+      "q25_mw": 360.8,
+      "median_mw": 415.2,
+      "q75_mw": 467.9,
+      "min_mw": 182.8,
+      "max_mw": 626.6
+    },
+    "6": {
+      "day_name": "Sunday",
+      "count": 3763,
+      "mean_mw": 390.2,
+      "std_mw": 85.22,
+      "q25_mw": 345.25,
+      "median_mw": 398.5,
+      "q75_mw": 450.35,
+      "min_mw": 169.4,
+      "max_mw": 634.6
+    }
+  },
+  "monthly_profile": {
+    "1": {
+      "count": 2232,
+      "mean_mw": 476.89,
+      "std_mw": 47.37,
+      "min_mw": 361.7,
+      "median_mw": 472.25,
+      "max_mw": 638.3,
+      "mean_temp_c": 16.2,
+      "mean_humidity_pct": 58.1
+    },
+    "2": {
+      "count": 2040,
+      "mean_mw": 449.23,
+      "std_mw": 46.27,
+      "min_mw": 330.6,
+      "median_mw": 443.8,
+      "max_mw": 599.3,
+      "mean_temp_c": 20.96,
+      "mean_humidity_pct": 47.17
+    },
+    "3": {
+      "count": 2232,
+      "mean_mw": 393.2,
+      "std_mw": 65.0,
+      "min_mw": 240.9,
+      "median_mw": 396.2,
+      "max_mw": 582.9,
+      "mean_temp_c": 25.11,
+      "mean_humidity_pct": 37.86
+    },
+    "4": {
+      "count": 2156,
+      "mean_mw": 366.53,
+      "std_mw": 84.18,
+      "min_mw": 182.8,
+      "median_mw": 380.4,
+      "max_mw": 611.4,
+      "mean_temp_c": 29.1,
+      "mean_humidity_pct": 29.73
+    },
+    "5": {
+      "count": 2212,
+      "mean_mw": 382.7,
+      "std_mw": 99.77,
+      "min_mw": 192.2,
+      "median_mw": 398.45,
+      "max_mw": 634.2,
+      "mean_temp_c": 34.41,
+      "mean_humidity_pct": 26.78
+    },
+    "6": {
+      "count": 2153,
+      "mean_mw": 387.27,
+      "std_mw": 98.88,
+      "min_mw": 197.3,
+      "median_mw": 399.3,
+      "max_mw": 651.5,
+      "mean_temp_c": 34.85,
+      "mean_humidity_pct": 43.56
+    },
+    "7": {
+      "count": 2232,
+      "mean_mw": 358.52,
+      "std_mw": 90.47,
+      "min_mw": 176.8,
+      "median_mw": 369.15,
+      "max_mw": 596.8,
+      "mean_temp_c": 30.37,
+      "mean_humidity_pct": 71.6
+    },
+    "8": {
+      "count": 2226,
+      "mean_mw": 346.76,
+      "std_mw": 84.89,
+      "min_mw": 169.4,
+      "median_mw": 360.05,
+      "max_mw": 585.3,
+      "mean_temp_c": 28.41,
+      "mean_humidity_pct": 79.38
+    },
+    "9": {
+      "count": 2160,
+      "mean_mw": 372.02,
+      "std_mw": 80.61,
+      "min_mw": 203.2,
+      "median_mw": 382.5,
+      "max_mw": 580.2,
+      "mean_temp_c": 28.37,
+      "mean_humidity_pct": 70.41
+    },
+    "10": {
+      "count": 2227,
+      "mean_mw": 417.26,
+      "std_mw": 64.72,
+      "min_mw": 247.6,
+      "median_mw": 419.1,
+      "max_mw": 617.6,
+      "mean_temp_c": 25.42,
+      "mean_humidity_pct": 57.03
+    },
+    "11": {
+      "count": 2152,
+      "mean_mw": 472.84,
+      "std_mw": 49.33,
+      "min_mw": 345.7,
+      "median_mw": 466.95,
+      "max_mw": 644.5,
+      "mean_temp_c": 20.91,
+      "mean_humidity_pct": 53.13
+    },
+    "12": {
+      "count": 2230,
+      "mean_mw": 499.62,
+      "std_mw": 49.37,
+      "min_mw": 374.7,
+      "median_mw": 492.95,
+      "max_mw": 675.0,
+      "mean_temp_c": 16.74,
+      "mean_humidity_pct": 57.74
+    }
+  },
+  "monthly_by_year_mean_mw": {
+    "2023": {
+      "1": 451.19,
+      "2": 433.77,
+      "3": 373.69,
+      "4": 348.38,
+      "5": 364.09,
+      "6": 366.29,
+      "7": 343.27,
+      "8": 331.62,
+      "9": 353.09,
+      "10": 403.07,
+      "11": 448.58,
+      "12": 475.18
+    },
+    "2024": {
+      "1": 478.73,
+      "2": 447.3,
+      "3": 392.35,
+      "4": 366.75,
+      "5": 379.14,
+      "6": 384.43,
+      "7": 360.93,
+      "8": 348.47,
+      "9": 377.48,
+      "10": 409.55,
+      "11": 474.08,
+      "12": 498.4
+    },
+    "2025": {
+      "1": 500.74,
+      "2": 466.68,
+      "3": 413.58,
+      "4": 384.51,
+      "5": 404.76,
+      "6": 411.32,
+      "7": 371.35,
+      "8": 360.06,
+      "9": 385.5,
+      "10": 439.06,
+      "11": 495.69,
+      "12": 525.28
+    }
+  },
+  "seasonal_profile": {
+    "Winter": {
+      "count": 6502,
+      "mean_mw": 476.01,
+      "std_mw": 51.9,
+      "min_mw": 330.6,
+      "median_mw": 471.1,
+      "q95_mw": 571.79,
+      "max_mw": 675.0,
+      "mean_temp_c": 17.88,
+      "mean_humidity_pct": 54.55
+    },
+    "Summer": {
+      "count": 6600,
+      "mean_mw": 380.97,
+      "std_mw": 84.84,
+      "min_mw": 182.8,
+      "median_mw": 391.2,
+      "q95_mw": 521.6,
+      "max_mw": 634.2,
+      "mean_temp_c": 29.53,
+      "mean_humidity_pct": 31.49
+    },
+    "Monsoon": {
+      "count": 8771,
+      "mean_mw": 365.92,
+      "std_mw": 90.21,
+      "min_mw": 169.4,
+      "median_mw": 376.1,
+      "q95_mw": 518.45,
+      "max_mw": 651.5,
+      "mean_temp_c": 30.48,
+      "mean_humidity_pct": 66.4
+    },
+    "Post-monsoon": {
+      "count": 4379,
+      "mean_mw": 444.57,
+      "std_mw": 64.01,
+      "min_mw": 247.6,
+      "median_mw": 444.6,
+      "q95_mw": 550.4,
+      "max_mw": 644.5,
+      "mean_temp_c": 23.2,
+      "mean_humidity_pct": 55.11
+    }
+  },
+  "hourly_profile": {
+    "0": {
+      "count": 1092,
+      "mean_mw": 346.11,
+      "std_mw": 93.4,
+      "min_mw": 200.9,
+      "p10_mw": 247.83,
+      "q25_mw": 267.7,
+      "median_mw": 304.95,
+      "q75_mw": 438.9,
+      "p90_mw": 486.79,
+      "p95_mw": 504.26,
+      "max_mw": 551.9,
+      "weekday_mean_mw": 349.82,
+      "saturday_mean_mw": 343.86,
+      "sunday_mean_mw": 331.58,
+      "holiday_mean_mw": 335.65
+    },
+    "1": {
+      "count": 1092,
+      "mean_mw": 325.23,
+      "std_mw": 94.24,
+      "min_mw": 182.8,
+      "p10_mw": 226.3,
+      "q25_mw": 245.9,
+      "median_mw": 283.45,
+      "q75_mw": 419.18,
+      "p90_mw": 467.17,
+      "p95_mw": 482.82,
+      "max_mw": 532.0,
+      "weekday_mean_mw": 328.56,
+      "saturday_mean_mw": 323.29,
+      "sunday_mean_mw": 311.7,
+      "holiday_mean_mw": 318.41
+    },
+    "2": {
+      "count": 1094,
+      "mean_mw": 312.35,
+      "std_mw": 94.83,
+      "min_mw": 170.7,
+      "p10_mw": 212.89,
+      "q25_mw": 230.95,
+      "median_mw": 271.2,
+      "q75_mw": 407.2,
+      "p90_mw": 454.38,
+      "p95_mw": 470.44,
+      "max_mw": 520.4,
+      "weekday_mean_mw": 315.64,
+      "saturday_mean_mw": 310.39,
+      "sunday_mean_mw": 298.69,
+      "holiday_mean_mw": 308.47
+    },
+    "3": {
+      "count": 1094,
+      "mean_mw": 308.16,
+      "std_mw": 94.81,
+      "min_mw": 169.4,
+      "p10_mw": 209.6,
+      "q25_mw": 227.0,
+      "median_mw": 265.85,
+      "q75_mw": 402.7,
+      "p90_mw": 451.47,
+      "p95_mw": 466.34,
+      "max_mw": 512.3,
+      "weekday_mean_mw": 311.39,
+      "saturday_mean_mw": 306.39,
+      "sunday_mean_mw": 294.64,
+      "holiday_mean_mw": 304.1
+    },
+    "4": {
+      "count": 1094,
+      "mean_mw": 316.08,
+      "std_mw": 94.7,
+      "min_mw": 178.1,
+      "p10_mw": 217.6,
+      "q25_mw": 235.6,
+      "median_mw": 273.55,
+      "q75_mw": 411.75,
+      "p90_mw": 458.87,
+      "p95_mw": 477.21,
+      "max_mw": 514.5,
+      "weekday_mean_mw": 319.36,
+      "saturday_mean_mw": 314.53,
+      "sunday_mean_mw": 302.36,
+      "holiday_mean_mw": 310.49
+    },
+    "5": {
+      "count": 1094,
+      "mean_mw": 345.95,
+      "std_mw": 93.92,
+      "min_mw": 205.7,
+      "p10_mw": 249.5,
+      "q25_mw": 266.8,
+      "median_mw": 303.75,
+      "q75_mw": 437.5,
+      "p90_mw": 489.78,
+      "p95_mw": 508.67,
+      "max_mw": 561.1,
+      "weekday_mean_mw": 350.0,
+      "saturday_mean_mw": 343.53,
+      "sunday_mean_mw": 330.12,
+      "holiday_mean_mw": 334.66
+    },
+    "6": {
+      "count": 1094,
+      "mean_mw": 383.79,
+      "std_mw": 73.5,
+      "min_mw": 256.7,
+      "p10_mw": 304.7,
+      "q25_mw": 323.2,
+      "median_mw": 355.4,
+      "q75_mw": 450.38,
+      "p90_mw": 493.67,
+      "p95_mw": 514.7,
+      "max_mw": 578.6,
+      "weekday_mean_mw": 389.19,
+      "saturday_mean_mw": 380.02,
+      "sunday_mean_mw": 364.54,
+      "holiday_mean_mw": 359.7
+    },
+    "7": {
+      "count": 1092,
+      "mean_mw": 410.73,
+      "std_mw": 53.34,
+      "min_mw": 290.6,
+      "p10_mw": 349.54,
+      "q25_mw": 368.6,
+      "median_mw": 398.75,
+      "q75_mw": 452.18,
+      "p90_mw": 491.38,
+      "p95_mw": 504.59,
+      "max_mw": 571.9,
+      "weekday_mean_mw": 417.16,
+      "saturday_mean_mw": 406.95,
+      "sunday_mean_mw": 388.39,
+      "holiday_mean_mw": 374.3
+    },
+    "8": {
+      "count": 1092,
+      "mean_mw": 427.44,
+      "std_mw": 47.12,
+      "min_mw": 303.6,
+      "p10_mw": 372.21,
+      "q25_mw": 391.8,
+      "median_mw": 420.75,
+      "q75_mw": 460.75,
+      "p90_mw": 497.2,
+      "p95_mw": 511.72,
+      "max_mw": 565.2,
+      "weekday_mean_mw": 434.09,
+      "saturday_mean_mw": 423.64,
+      "sunday_mean_mw": 404.9,
+      "holiday_mean_mw": 385.29
+    },
+    "9": {
+      "count": 1094,
+      "mean_mw": 428.62,
+      "std_mw": 48.4,
+      "min_mw": 299.7,
+      "p10_mw": 371.16,
+      "q25_mw": 390.78,
+      "median_mw": 422.3,
+      "q75_mw": 462.38,
+      "p90_mw": 499.7,
+      "p95_mw": 515.46,
+      "max_mw": 562.1,
+      "weekday_mean_mw": 435.02,
+      "saturday_mean_mw": 424.74,
+      "sunday_mean_mw": 406.61,
+      "holiday_mean_mw": 390.95
+    },
+    "10": {
+      "count": 1094,
+      "mean_mw": 427.49,
+      "std_mw": 49.6,
+      "min_mw": 288.6,
+      "p10_mw": 367.9,
+      "q25_mw": 389.15,
+      "median_mw": 420.45,
+      "q75_mw": 462.58,
+      "p90_mw": 499.1,
+      "p95_mw": 515.18,
+      "max_mw": 554.5,
+      "weekday_mean_mw": 433.75,
+      "saturday_mean_mw": 423.65,
+      "sunday_mean_mw": 406.06,
+      "holiday_mean_mw": 390.45
+    },
+    "11": {
+      "count": 1095,
+      "mean_mw": 425.33,
+      "std_mw": 47.26,
+      "min_mw": 289.0,
+      "p10_mw": 366.78,
+      "q25_mw": 388.7,
+      "median_mw": 420.8,
+      "q75_mw": 458.65,
+      "p90_mw": 491.2,
+      "p95_mw": 508.43,
+      "max_mw": 548.7,
+      "weekday_mean_mw": 431.36,
+      "saturday_mean_mw": 422.2,
+      "sunday_mean_mw": 404.52,
+      "holiday_mean_mw": 386.27
+    },
+    "12": {
+      "count": 1095,
+      "mean_mw": 423.11,
+      "std_mw": 45.57,
+      "min_mw": 295.6,
+      "p10_mw": 364.88,
+      "q25_mw": 389.2,
+      "median_mw": 420.0,
+      "q75_mw": 455.0,
+      "p90_mw": 484.6,
+      "p95_mw": 503.45,
+      "max_mw": 543.8,
+      "weekday_mean_mw": 428.99,
+      "saturday_mean_mw": 420.37,
+      "sunday_mean_mw": 402.4,
+      "holiday_mean_mw": 385.62
+    },
+    "13": {
+      "count": 1095,
+      "mean_mw": 419.62,
+      "std_mw": 44.5,
+      "min_mw": 286.7,
+      "p10_mw": 362.8,
+      "q25_mw": 387.5,
+      "median_mw": 418.2,
+      "q75_mw": 450.75,
+      "p90_mw": 480.02,
+      "p95_mw": 496.06,
+      "max_mw": 532.9,
+      "weekday_mean_mw": 425.32,
+      "saturday_mean_mw": 417.33,
+      "sunday_mean_mw": 399.09,
+      "holiday_mean_mw": 384.2
+    },
+    "14": {
+      "count": 1095,
+      "mean_mw": 413.91,
+      "std_mw": 40.55,
+      "min_mw": 288.6,
+      "p10_mw": 360.58,
+      "q25_mw": 384.7,
+      "median_mw": 414.0,
+      "q75_mw": 441.1,
+      "p90_mw": 465.72,
+      "p95_mw": 481.76,
+      "max_mw": 514.6,
+      "weekday_mean_mw": 419.72,
+      "saturday_mean_mw": 411.47,
+      "sunday_mean_mw": 393.27,
+      "holiday_mean_mw": 376.73
+    },
+    "15": {
+      "count": 1095,
+      "mean_mw": 408.37,
+      "std_mw": 34.35,
+      "min_mw": 284.7,
+      "p10_mw": 363.32,
+      "q25_mw": 384.75,
+      "median_mw": 408.6,
+      "q75_mw": 430.95,
+      "p90_mw": 453.22,
+      "p95_mw": 464.63,
+      "max_mw": 498.4,
+      "weekday_mean_mw": 414.25,
+      "saturday_mean_mw": 405.37,
+      "sunday_mean_mw": 388.08,
+      "holiday_mean_mw": 369.81
+    },
+    "16": {
+      "count": 1094,
+      "mean_mw": 412.88,
+      "std_mw": 30.84,
+      "min_mw": 305.8,
+      "p10_mw": 373.89,
+      "q25_mw": 391.72,
+      "median_mw": 412.4,
+      "q75_mw": 433.3,
+      "p90_mw": 453.1,
+      "p95_mw": 464.37,
+      "max_mw": 501.0,
+      "weekday_mean_mw": 419.09,
+      "saturday_mean_mw": 410.31,
+      "sunday_mean_mw": 390.95,
+      "holiday_mean_mw": 371.08
+    },
+    "17": {
+      "count": 1093,
+      "mean_mw": 435.58,
+      "std_mw": 31.27,
+      "min_mw": 321.1,
+      "p10_mw": 396.7,
+      "q25_mw": 414.9,
+      "median_mw": 435.4,
+      "q75_mw": 455.3,
+      "p90_mw": 477.2,
+      "p95_mw": 490.2,
+      "max_mw": 524.3,
+      "weekday_mean_mw": 442.27,
+      "saturday_mean_mw": 432.69,
+      "sunday_mean_mw": 412.45,
+      "holiday_mean_mw": 388.26
+    },
+    "18": {
+      "count": 1094,
+      "mean_mw": 496.87,
+      "std_mw": 40.86,
+      "min_mw": 362.7,
+      "p10_mw": 447.03,
+      "q25_mw": 471.15,
+      "median_mw": 494.25,
+      "q75_mw": 521.52,
+      "p90_mw": 549.37,
+      "p95_mw": 569.04,
+      "max_mw": 638.9,
+      "weekday_mean_mw": 504.78,
+      "saturday_mean_mw": 492.92,
+      "sunday_mean_mw": 470.73,
+      "holiday_mean_mw": 435.87
+    },
+    "19": {
+      "count": 1095,
+      "mean_mw": 520.34,
+      "std_mw": 40.4,
+      "min_mw": 392.4,
+      "p10_mw": 469.84,
+      "q25_mw": 493.95,
+      "median_mw": 518.3,
+      "q75_mw": 545.3,
+      "p90_mw": 578.08,
+      "p95_mw": 588.6,
+      "max_mw": 651.5,
+      "weekday_mean_mw": 528.31,
+      "saturday_mean_mw": 516.49,
+      "sunday_mean_mw": 494.18,
+      "holiday_mean_mw": 457.89
+    },
+    "20": {
+      "count": 1095,
+      "mean_mw": 519.11,
+      "std_mw": 44.13,
+      "min_mw": 377.5,
+      "p10_mw": 461.8,
+      "q25_mw": 489.0,
+      "median_mw": 518.5,
+      "q75_mw": 550.5,
+      "p90_mw": 576.24,
+      "p95_mw": 591.52,
+      "max_mw": 640.2,
+      "weekday_mean_mw": 526.93,
+      "saturday_mean_mw": 514.91,
+      "sunday_mean_mw": 493.19,
+      "holiday_mean_mw": 462.67
+    },
+    "21": {
+      "count": 1094,
+      "mean_mw": 497.67,
+      "std_mw": 62.0,
+      "min_mw": 342.5,
+      "p10_mw": 424.1,
+      "q25_mw": 449.3,
+      "median_mw": 491.25,
+      "q75_mw": 542.98,
+      "p90_mw": 585.54,
+      "p95_mw": 606.45,
+      "max_mw": 675.0,
+      "weekday_mean_mw": 504.45,
+      "saturday_mean_mw": 494.97,
+      "sunday_mean_mw": 473.61,
+      "holiday_mean_mw": 453.1
+    },
+    "22": {
+      "count": 1093,
+      "mean_mw": 446.33,
+      "std_mw": 85.79,
+      "min_mw": 287.7,
+      "p10_mw": 355.1,
+      "q25_mw": 376.7,
+      "median_mw": 414.3,
+      "q75_mw": 525.1,
+      "p90_mw": 575.94,
+      "p95_mw": 598.16,
+      "max_mw": 671.1,
+      "weekday_mean_mw": 452.07,
+      "saturday_mean_mw": 443.89,
+      "sunday_mean_mw": 424.26,
+      "holiday_mean_mw": 421.15
+    },
+    "23": {
+      "count": 1093,
+      "mean_mw": 390.6,
+      "std_mw": 92.02,
+      "min_mw": 243.0,
+      "p10_mw": 292.42,
+      "q25_mw": 314.7,
+      "median_mw": 352.5,
+      "q75_mw": 479.8,
+      "p90_mw": 528.76,
+      "p95_mw": 550.08,
+      "max_mw": 599.1,
+      "weekday_mean_mw": 395.39,
+      "saturday_mean_mw": 388.35,
+      "sunday_mean_mw": 371.54,
+      "holiday_mean_mw": 375.44
+    }
+  },
+  "peak_and_minimum": {
+    "p95_peak_threshold_mw": 544.6,
+    "p05_low_threshold_mw": 237.6,
+    "top_peaks": [
+      {
+        "timestamp": "2025-12-29 21:00",
+        "demand_mw": 675.0,
+        "temperature_c": 14.8,
+        "humidity_pct": 62,
+        "is_holiday": 0,
+        "day_name": "Monday",
+        "season": "Winter"
+      },
+      {
+        "timestamp": "2025-12-31 21:00",
+        "demand_mw": 674.7,
+        "temperature_c": 13.7,
+        "humidity_pct": 67,
+        "is_holiday": 0,
+        "day_name": "Wednesday",
+        "season": "Winter"
+      },
+      {
+        "timestamp": "2025-12-31 22:00",
+        "demand_mw": 671.1,
+        "temperature_c": 10.0,
+        "humidity_pct": 66,
+        "is_holiday": 0,
+        "day_name": "Wednesday",
+        "season": "Winter"
+      },
+      {
+        "timestamp": "2025-12-29 22:00",
+        "demand_mw": 652.0,
+        "temperature_c": 11.6,
+        "humidity_pct": 63,
+        "is_holiday": 0,
+        "day_name": "Monday",
+        "season": "Winter"
+      },
+      {
+        "timestamp": "2025-06-18 19:00",
+        "demand_mw": 651.5,
+        "temperature_c": 40.6,
+        "humidity_pct": 36,
+        "is_holiday": 0,
+        "day_name": "Wednesday",
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2025-12-16 22:00",
+        "demand_mw": 650.5,
+        "temperature_c": 13.4,
+        "humidity_pct": 60,
+        "is_holiday": 0,
+        "day_name": "Tuesday",
+        "season": "Winter"
+      },
+      {
+        "timestamp": "2025-06-09 19:00",
+        "demand_mw": 648.1,
+        "temperature_c": 42.4,
+        "humidity_pct": 23,
+        "is_holiday": 0,
+        "day_name": "Monday",
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2025-12-18 21:00",
+        "demand_mw": 647.3,
+        "temperature_c": 16.5,
+        "humidity_pct": 56,
+        "is_holiday": 0,
+        "day_name": "Thursday",
+        "season": "Winter"
+      },
+      {
+        "timestamp": "2025-12-05 21:00",
+        "demand_mw": 646.3,
+        "temperature_c": 17.3,
+        "humidity_pct": 55,
+        "is_holiday": 0,
+        "day_name": "Friday",
+        "season": "Winter"
+      },
+      {
+        "timestamp": "2025-11-27 21:00",
+        "demand_mw": 644.5,
+        "temperature_c": 20.8,
+        "humidity_pct": 45,
+        "is_holiday": 0,
+        "day_name": "Thursday",
+        "season": "Post-monsoon"
+      }
+    ],
+    "lowest_hours": [
+      {
+        "timestamp": "2023-08-06 03:00",
+        "demand_mw": 169.4,
+        "temperature_c": 25.7,
+        "humidity_pct": 83,
+        "is_holiday": 0,
+        "day_name": "Sunday",
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2023-08-06 02:00",
+        "demand_mw": 170.7,
+        "temperature_c": 23.8,
+        "humidity_pct": 79,
+        "is_holiday": 0,
+        "day_name": "Sunday",
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2023-07-23 03:00",
+        "demand_mw": 176.8,
+        "temperature_c": 25.6,
+        "humidity_pct": 84,
+        "is_holiday": 0,
+        "day_name": "Sunday",
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2023-08-15 03:00",
+        "demand_mw": 177.8,
+        "temperature_c": 22.8,
+        "humidity_pct": 86,
+        "is_holiday": 1,
+        "day_name": "Tuesday",
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2023-08-06 04:00",
+        "demand_mw": 178.1,
+        "temperature_c": 25.6,
+        "humidity_pct": 81,
+        "is_holiday": 0,
+        "day_name": "Sunday",
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2023-08-15 02:00",
+        "demand_mw": 179.6,
+        "temperature_c": 23.4,
+        "humidity_pct": 93,
+        "is_holiday": 1,
+        "day_name": "Tuesday",
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2023-07-23 02:00",
+        "demand_mw": 180.2,
+        "temperature_c": 25.2,
+        "humidity_pct": 82,
+        "is_holiday": 0,
+        "day_name": "Sunday",
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2023-08-20 03:00",
+        "demand_mw": 180.9,
+        "temperature_c": 24.4,
+        "humidity_pct": 84,
+        "is_holiday": 0,
+        "day_name": "Sunday",
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2023-07-23 04:00",
+        "demand_mw": 182.4,
+        "temperature_c": 26.0,
+        "humidity_pct": 74,
+        "is_holiday": 0,
+        "day_name": "Sunday",
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2023-08-15 04:00",
+        "demand_mw": 182.7,
+        "temperature_c": 23.0,
+        "humidity_pct": 82,
+        "is_holiday": 1,
+        "day_name": "Tuesday",
+        "season": "Monsoon"
+      }
+    ],
+    "top5pct_hours_by_hour_of_day": {
+      "0": 2,
+      "5": 3,
+      "6": 11,
+      "7": 4,
+      "8": 4,
+      "9": 5,
+      "10": 4,
+      "11": 2,
+      "18": 138,
+      "19": 280,
+      "20": 322,
+      "21": 265,
+      "22": 206,
+      "23": 68
+    },
+    "top5pct_hours_by_month": {
+      "1": 198,
+      "2": 73,
+      "3": 17,
+      "4": 30,
+      "5": 133,
+      "6": 153,
+      "7": 51,
+      "8": 12,
+      "9": 23,
+      "10": 51,
+      "11": 201,
+      "12": 372
+    },
+    "top5pct_hours_by_season": {
+      "Winter": 643,
+      "Post-monsoon": 252,
+      "Monsoon": 239,
+      "Summer": 180
+    },
+    "bottom5pct_hours_by_hour_of_day": {
+      "0": 48,
+      "1": 194,
+      "2": 343,
+      "3": 386,
+      "4": 302,
+      "5": 41
+    },
+    "bottom5pct_hours_by_month": {
+      "4": 159,
+      "5": 224,
+      "6": 154,
+      "7": 316,
+      "8": 365,
+      "9": 96
+    },
+    "load_duration_quantiles_mw": {
+      "exceeded_100pct": 169.4,
+      "exceeded_99pct": 209.6,
+      "exceeded_95pct": 237.6,
+      "exceeded_90pct": 266.7,
+      "exceeded_75pct": 362.3,
+      "exceeded_50pct": 418.5,
+      "exceeded_25pct": 471.6,
+      "exceeded_9pct": 517.7,
+      "exceeded_5pct": 544.6,
+      "exceeded_1pct": 592.55,
+      "exceeded_0pct": 675.0
+    }
+  },
+  "mstl_decomposition": {
+    "periods": [
+      24,
+      168
+    ],
+    "total_std_mw": 89.57,
+    "trend_std_mw": 54.12,
+    "seasonal_24_std_mw": 69.92,
+    "seasonal_168_std_mw": 9.77,
+    "resid_std_mw": 12.44,
+    "variance_share_pct": {
+      "trend": 36.5,
+      "seasonal_24": 60.93,
+      "seasonal_168": 1.19,
+      "resid": 1.93
+    }
+  },
+  "autocorrelation": {
+    "nlags": 192,
+    "conf_bound_95": 0.0121,
+    "key_lags_acf": {
+      "1": 0.941,
+      "2": 0.7978,
+      "3": 0.6108,
+      "12": 0.2592,
+      "24": 0.9684,
+      "48": 0.9588,
+      "72": 0.9555,
+      "96": 0.952,
+      "120": 0.9474,
+      "144": 0.9477,
+      "168": 0.9532,
+      "192": 0.9401
+    },
+    "key_lags_pacf": {
+      "1": 0.941,
+      "2": -0.7664,
+      "3": 0.1265,
+      "12": -0.1663,
+      "24": -0.055,
+      "48": 0.0546,
+      "72": 0.0616,
+      "96": 0.0491,
+      "120": 0.035,
+      "144": 0.0353,
+      "168": 0.0448,
+      "192": 0.041
+    }
+  },
+  "exogenous_relationships": {
+    "overall_pearson_temp": -0.1096,
+    "overall_spearman_temp": -0.1383,
+    "overall_pearson_humidity": -0.1394,
+    "temperature_bins": [
+      {
+        "temp_bin": "<12C",
+        "count": 1402,
+        "mean_mw": 469.91,
+        "std_mw": 41.07,
+        "median_mw": 466.95,
+        "max_mw": 671.1
+      },
+      {
+        "temp_bin": "12-18C",
+        "count": 3216,
+        "mean_mw": 455.54,
+        "std_mw": 81.59,
+        "median_mw": 463.45,
+        "max_mw": 675.0
+      },
+      {
+        "temp_bin": "18-26C",
+        "count": 7691,
+        "mean_mw": 397.24,
+        "std_mw": 101.43,
+        "median_mw": 415.3,
+        "max_mw": 644.5
+      },
+      {
+        "temp_bin": "26-32C",
+        "count": 7999,
+        "mean_mw": 377.93,
+        "std_mw": 87.12,
+        "median_mw": 387.8,
+        "max_mw": 617.6
+      },
+      {
+        "temp_bin": "32-38C",
+        "count": 4296,
+        "mean_mw": 424.26,
+        "std_mw": 61.13,
+        "median_mw": 414.2,
+        "max_mw": 605.8
+      },
+      {
+        "temp_bin": ">=38C",
+        "count": 1648,
+        "mean_mw": 449.57,
+        "std_mw": 61.41,
+        "median_mw": 433.3,
+        "max_mw": 651.5
+      }
+    ],
+    "seasonal_correlations": {
+      "Winter": {
+        "pearson_temp": -0.159,
+        "spearman_temp": -0.169,
+        "pearson_humidity": 0.2369
+      },
+      "Summer": {
+        "pearson_temp": 0.5435,
+        "spearman_temp": 0.5706,
+        "pearson_humidity": -0.3592
+      },
+      "Monsoon": {
+        "pearson_temp": 0.5994,
+        "spearman_temp": 0.6196,
+        "pearson_humidity": -0.302
+      },
+      "Post-monsoon": {
+        "pearson_temp": 0.088,
+        "spearman_temp": 0.079,
+        "pearson_humidity": -0.4159
+      }
+    },
+    "humidity_when_temp_ge_30c": [
+      {
+        "humidity_pct": "Dry (<35%)",
+        "count": 3624,
+        "mean_mw": 430.63,
+        "max_mw": 648.1
+      },
+      {
+        "humidity_pct": "Moderate (35-55%)",
+        "count": 1961,
+        "mean_mw": 415.41,
+        "max_mw": 651.5
+      },
+      {
+        "humidity_pct": "Humid (>=55%)",
+        "count": 2879,
+        "mean_mw": 410.27,
+        "max_mw": 596.8
+      }
+    ],
+    "holiday_comparison": {
+      "holiday_hours": 552,
+      "holiday_mean_mw": 378.36,
+      "non_holiday_weekday_mean_mw": 415.73,
+      "holiday_vs_weekday_pct": -8.99,
+      "day_after_holiday_hours": 552,
+      "day_after_holiday_mean_mw": 417.49
+    }
+  },
+  "outliers_and_missing": {
+    "iqr_flagged_total": 109,
+    "iqr_high_tail_count": 31,
+    "iqr_high_tail_seasons": {
+      "Winter": 24,
+      "Monsoon": 6,
+      "Post-monsoon": 1,
+      "Summer": 0
+    },
+    "iqr_low_tail_count": 78,
+    "iqr_low_tail_holiday_count": 11,
+    "hourly_mod_z_flagged_total": 6,
+    "hourly_mod_z_records": [
+      {
+        "timestamp": "2023-08-15 15:00",
+        "demand_mw": 284.7,
+        "temperature_c": 26.7,
+        "humidity_pct": 82,
+        "is_holiday": 1,
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2023-08-15 17:00",
+        "demand_mw": 321.1,
+        "temperature_c": 27.3,
+        "humidity_pct": 78,
+        "is_holiday": 1,
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2023-08-15 18:00",
+        "demand_mw": 362.7,
+        "temperature_c": 26.4,
+        "humidity_pct": 84,
+        "is_holiday": 1,
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2025-06-03 18:00",
+        "demand_mw": 626.0,
+        "temperature_c": 44.7,
+        "humidity_pct": 26,
+        "is_holiday": 0,
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2025-06-18 19:00",
+        "demand_mw": 651.5,
+        "temperature_c": 40.6,
+        "humidity_pct": 36,
+        "is_holiday": 0,
+        "season": "Monsoon"
+      },
+      {
+        "timestamp": "2025-06-19 18:00",
+        "demand_mw": 638.9,
+        "temperature_c": 42.4,
+        "humidity_pct": 44,
+        "is_holiday": 0,
+        "season": "Monsoon"
+      }
+    ],
+    "missing_hours_total": 52,
+    "missing_by_year": {
+      "2023": 27,
+      "2024": 10,
+      "2025": 15
+    },
+    "missing_by_month": {
+      "4": 4,
+      "5": 20,
+      "6": 7,
+      "8": 6,
+      "10": 5,
+      "11": 8,
+      "12": 2
+    },
+    "missing_by_hour": {
+      "0": 4,
+      "1": 4,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "7": 4,
+      "8": 4,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "15": 1,
+      "16": 2,
+      "17": 3,
+      "18": 2,
+      "19": 1,
+      "20": 1,
+      "21": 2,
+      "22": 3,
+      "23": 3
+    }
+  }
+}

@@ -1,0 +1,38 @@
+# Python / packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Runtime operational outputs (preserve tracked research artifacts & logs structure)
+reports/forecasts/*.csv
+reports/forecasts/*.json
+reports/logs/*.log
+
+# Testing / caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+*.tsbuildinfo
+backend/.env
+
+# OS files
+.DS_Store
+Thumbs.db

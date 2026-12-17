@@ -1,0 +1,189 @@
+{
+  "pipeline_phase": "Phase 06 \u2014 Gradient Boosting Models (CV Only)",
+  "holdout_2025_untouched": true,
+  "train_pool_range": [
+    "2023-01-31T00:00:00+05:30",
+    "2024-12-31T23:00:00+05:30"
+  ],
+  "cv_evaluated_observed_hours": 8774,
+  "n_folds": 6,
+  "best_gbdt_model": "hgbr_global_ratio_l2",
+  "best_gbdt_metrics": {
+    "MAE (MW)": 11.608,
+    "RMSE (MW)": 15.167,
+    "MAPE (%)": 2.831,
+    "WAPE (%)": 2.833,
+    "sMAPE (%)": 2.841,
+    "MBE (MW)": -2.309,
+    "R2": 0.9701,
+    "Delta MAE vs Ref (MW)": -3.919,
+    "MAE Gain vs Ref (%)": 25.24
+  },
+  "best_baseline_metrics": {
+    "MAE (MW)": 15.527,
+    "RMSE (MW)": 20.74,
+    "MAPE (%)": 3.884,
+    "WAPE (%)": 3.79,
+    "sMAPE (%)": 3.877,
+    "MBE (MW)": -0.193,
+    "R2": 0.944,
+    "Delta MAE vs Ref (MW)": 0.0,
+    "MAE Gain vs Ref (%)": 0.0
+  },
+  "algorithm_compatibility": {
+    "HistGradientBoostingRegressor": {
+      "status": "SELECTED (Built-in scikit-learn 1.9.1)",
+      "reason": "Native histogram-based GBDT (LightGBM-inspired) inside course .venv/requirements.txt; fast, deterministic, supports L1/L2/quantile losses."
+    },
+    "GradientBoostingRegressor": {
+      "status": "SELECTED (Built-in scikit-learn 1.9.1)",
+      "reason": "Exact-split stochastic gradient boosting comparison without extra dependencies."
+    },
+    "XGBoost": {
+      "status": "DEFERRED (Not installed in .venv)",
+      "reason": "Absent from requirements.txt/.venv; avoided unnecessary binary dependency bloat while histogram GBDT covers tree boosting thoroughly."
+    },
+    "LightGBM": {
+      "status": "DEFERRED (Not installed in .venv)",
+      "reason": "Absent from requirements.txt/.venv; HistGradientBoostingRegressor implements the same histogram-binning leaf-wise paradigm natively."
+    },
+    "CatBoost": {
+      "status": "DEFERRED (Not installed in .venv)",
+      "reason": "Absent from requirements.txt/.venv; numeric/cyclical/one-hot engineered features already require no high-cardinality categorical encoding."
+    }
+  },
+  "leaderboard": {
+    "hgbr_global_ratio_l2": {
+      "MAE (MW)": 11.608,
+      "RMSE (MW)": 15.167,
+      "MAPE (%)": 2.831,
+      "WAPE (%)": 2.833,
+      "sMAPE (%)": 2.841,
+      "MBE (MW)": -2.309,
+      "R2": 0.9701,
+      "Delta MAE vs Ref (MW)": -3.919,
+      "MAE Gain vs Ref (%)": 25.24
+    },
+    "gbr_exact_global_ratio": {
+      "MAE (MW)": 11.774,
+      "RMSE (MW)": 15.346,
+      "MAPE (%)": 2.884,
+      "WAPE (%)": 2.874,
+      "sMAPE (%)": 2.892,
+      "MBE (MW)": -1.892,
+      "R2": 0.9693,
+      "Delta MAE vs Ref (MW)": -3.753,
+      "MAE Gain vs Ref (%)": 24.17
+    },
+    "hgbr_global_ratio_l1": {
+      "MAE (MW)": 11.854,
+      "RMSE (MW)": 15.396,
+      "MAPE (%)": 2.903,
+      "WAPE (%)": 2.894,
+      "sMAPE (%)": 2.911,
+      "MBE (MW)": -2.121,
+      "R2": 0.9691,
+      "Delta MAE vs Ref (MW)": -3.673,
+      "MAE Gain vs Ref (%)": 23.66
+    },
+    "hgbr_global_raw_mw": {
+      "MAE (MW)": 11.855,
+      "RMSE (MW)": 15.45,
+      "MAPE (%)": 2.885,
+      "WAPE (%)": 2.894,
+      "sMAPE (%)": 2.904,
+      "MBE (MW)": -3.359,
+      "R2": 0.9689,
+      "Delta MAE vs Ref (MW)": -3.672,
+      "MAE Gain vs Ref (%)": 23.65
+    },
+    "rf_global_ratio_ref": {
+      "MAE (MW)": 12.054,
+      "RMSE (MW)": 15.766,
+      "MAPE (%)": 2.974,
+      "WAPE (%)": 2.942,
+      "sMAPE (%)": 2.972,
+      "MBE (MW)": -0.8,
+      "R2": 0.9676,
+      "Delta MAE vs Ref (MW)": -3.473,
+      "MAE Gain vs Ref (%)": 22.37
+    },
+    "hgbr_direct_multioutput_24d_ratio": {
+      "MAE (MW)": 12.472,
+      "RMSE (MW)": 16.41,
+      "MAPE (%)": 3.055,
+      "WAPE (%)": 3.044,
+      "sMAPE (%)": 3.07,
+      "MBE (MW)": -2.715,
+      "R2": 0.9649,
+      "Delta MAE vs Ref (MW)": -3.055,
+      "MAE Gain vs Ref (%)": 19.68
+    },
+    "hgbr_per_horizon_24_ratio": {
+      "MAE (MW)": 12.553,
+      "RMSE (MW)": 16.567,
+      "MAPE (%)": 3.07,
+      "WAPE (%)": 3.064,
+      "sMAPE (%)": 3.086,
+      "MBE (MW)": -3.374,
+      "R2": 0.9643,
+      "Delta MAE vs Ref (MW)": -2.974,
+      "MAE Gain vs Ref (%)": 19.15
+    },
+    "ridge_raw_mw": {
+      "MAE (MW)": 14.84,
+      "RMSE (MW)": 19.979,
+      "MAPE (%)": 3.535,
+      "WAPE (%)": 3.622,
+      "sMAPE (%)": 3.6,
+      "MBE (MW)": -7.163,
+      "R2": 0.948,
+      "Delta MAE vs Ref (MW)": -0.687,
+      "MAE Gain vs Ref (%)": 4.42
+    },
+    "ridge_ratio": {
+      "MAE (MW)": 15.404,
+      "RMSE (MW)": 21.119,
+      "MAPE (%)": 3.653,
+      "WAPE (%)": 3.76,
+      "sMAPE (%)": 3.728,
+      "MBE (MW)": -7.545,
+      "R2": 0.9419,
+      "Delta MAE vs Ref (MW)": -0.123,
+      "MAE Gain vs Ref (%)": 0.79
+    },
+    "seasonal_naive_daytype": {
+      "MAE (MW)": 15.527,
+      "RMSE (MW)": 20.74,
+      "MAPE (%)": 3.884,
+      "WAPE (%)": 3.79,
+      "sMAPE (%)": 3.877,
+      "MBE (MW)": -0.193,
+      "R2": 0.944,
+      "Delta MAE vs Ref (MW)": 0.0,
+      "MAE Gain vs Ref (%)": 0.0
+    },
+    "prev_day_same_hour": {
+      "MAE (MW)": 16.672,
+      "RMSE (MW)": 21.671,
+      "MAPE (%)": 4.116,
+      "WAPE (%)": 4.069,
+      "sMAPE (%)": 4.116,
+      "MBE (MW)": -0.119,
+      "R2": 0.9389,
+      "Delta MAE vs Ref (MW)": 1.145,
+      "MAE Gain vs Ref (%)": -7.37
+    },
+    "prev_week_same_hour": {
+      "MAE (MW)": 19.057,
+      "RMSE (MW)": 24.485,
+      "MAPE (%)": 4.792,
+      "WAPE (%)": 4.652,
+      "sMAPE (%)": 4.792,
+      "MBE (MW)": -0.41,
+      "R2": 0.922,
+      "Delta MAE vs Ref (MW)": 3.53,
+      "MAE Gain vs Ref (%)": -22.73
+    }
+  }
+}

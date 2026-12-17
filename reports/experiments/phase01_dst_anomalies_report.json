@@ -1,0 +1,11 @@
+{
+  "timezone": "Asia/Kolkata",
+  "observed_utc_offsets": [
+    "+0530"
+  ],
+  "offset_transition_count": 0,
+  "calendar_days_checked": 1096,
+  "non_24h_calendar_days": {},
+  "dst_anomalies_detected": false,
+  "status": "PASS"
+}

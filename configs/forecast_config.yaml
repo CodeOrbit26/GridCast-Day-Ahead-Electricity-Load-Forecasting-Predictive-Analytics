@@ -1,0 +1,59 @@
+project:
+  name: day-ahead-load-forecaster
+  version: 1.0.0
+  random_state: 42
+
+data:
+  raw_path: data/raw/regional_demand_hourly.csv
+  processed_dir: data/processed
+  external_dir: data/external
+  clean_parquet: data/processed/regional_demand_hourly_clean.parquet
+  clean_csv: data/processed/regional_demand_hourly_clean.csv
+  timezone: Asia/Kolkata
+  expected_freq: h
+  timestamp_col: timestamp
+  target_col: demand_mw
+  exogenous_cols:
+    - temperature_c
+    - humidity_pct
+    - is_holiday
+
+validation:
+  demand_min_exclusive_mw: 0.0
+  demand_max_plausible_mw: 2000.0
+  temp_min_c: -10.0
+  temp_max_c: 55.0
+  humidity_min_pct: 0
+  humidity_max_pct: 100
+  valid_holiday_values: [0, 1]
+  min_warmup_hours: 720
+
+forecasting:
+  train_end: "2024-12-31 23:00:00"
+  test_start: "2025-01-01 00:00:00"
+  default_issue_hour: 23
+  market_issue_hour: 12
+  approved_model_filename: phase07_best_tuned_model.joblib
+  approved_model_version: phase07-tuned-gbr-trial24-v1.0.0
+
+seasons:
+  12: Winter
+  1: Winter
+  2: Winter
+  3: Summer
+  4: Summer
+  5: Summer
+  6: Monsoon
+  7: Monsoon
+  8: Monsoon
+  9: Monsoon
+  10: Post-monsoon
+  11: Post-monsoon
+
+paths:
+  models_dir: models
+  reports_dir: reports
+  figures_dir: reports/figures
+  experiments_dir: reports/experiments
+  forecasts_dir: reports/forecasts
+  logs_dir: reports/logs

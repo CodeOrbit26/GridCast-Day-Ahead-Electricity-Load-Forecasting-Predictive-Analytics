@@ -1,0 +1,7 @@
+fold_id,period_label,untuned_hgbr_mae_mw,tuned_best_mae_mw,mae_change_mw,untuned_hgbr_wape_pct,tuned_best_wape_pct
+1,Fold 1: Jan-Feb 2024 (Winter),11.857,11.486,-0.371,2.558,2.478
+2,Fold 2: Mar-Apr 2024 (Spring/Summer),11.301,11.18,-0.121,2.976,2.944
+3,Fold 3: May-Jun 2024 (Heat/Pre-Monsoon),10.959,11.467,0.508,2.871,3.004
+4,Fold 4: Jul-Aug 2024 (Core Monsoon),11.905,11.691,-0.214,3.356,3.296
+5,Fold 5: Sep-Oct 2024 (Post-Monsoon),10.692,10.734,0.042,2.715,2.726
+6,Fold 6: Nov-Dec 2024 (Winter Peak),12.936,12.764,-0.172,2.659,2.624

@@ -1,0 +1,872 @@
+{
+  "pipeline_phase": "Phase 03 \u2014 Baseline Forecasting",
+  "holdout_start": "2025-01-01T00:00:00+05:30",
+  "holdout_end": "2025-12-31T23:00:00+05:30",
+  "issued_forecast_hours": 8760,
+  "evaluated_observed_hours": 8745,
+  "excluded_imputed_hours": 15,
+  "primary_issue_hour": 23,
+  "market_sensitivity_issue_hour": 12,
+  "best_baseline": "seasonal_naive_daytype",
+  "best_baseline_display_name": "Seasonal-Naive (Latest Matching Day-Type)",
+  "best_baseline_metrics": {
+    "MAE (MW)": 15.412,
+    "RMSE (MW)": 20.416,
+    "MAPE (%)": 3.675,
+    "WAPE (%)": 3.587,
+    "sMAPE (%)": 3.675,
+    "MBE (MW)": -0.368,
+    "R2": 0.9515
+  },
+  "runner_up_baseline": "prev_day_same_hour",
+  "leaderboard_primary_issue_hour": {
+    "seasonal_naive_daytype": {
+      "MAE (MW)": 15.412,
+      "RMSE (MW)": 20.416,
+      "MAPE (%)": 3.675,
+      "WAPE (%)": 3.587,
+      "sMAPE (%)": 3.675,
+      "MBE (MW)": -0.368,
+      "R2": 0.9515
+    },
+    "prev_day_same_hour": {
+      "MAE (MW)": 17.576,
+      "RMSE (MW)": 22.725,
+      "MAPE (%)": 4.131,
+      "WAPE (%)": 4.09,
+      "sMAPE (%)": 4.133,
+      "MBE (MW)": -0.093,
+      "R2": 0.9399
+    },
+    "prev_week_same_hour": {
+      "MAE (MW)": 19.144,
+      "RMSE (MW)": 24.65,
+      "MAPE (%)": 4.571,
+      "WAPE (%)": 4.455,
+      "sMAPE (%)": 4.565,
+      "MBE (MW)": -0.676,
+      "R2": 0.9293
+    },
+    "seasonal_naive_4wk_avg": {
+      "MAE (MW)": 24.851,
+      "RMSE (MW)": 30.993,
+      "MAPE (%)": 6.016,
+      "WAPE (%)": 5.783,
+      "sMAPE (%)": 6.003,
+      "MBE (MW)": -1.33,
+      "R2": 0.8882
+    },
+    "naive_persistence": {
+      "MAE (MW)": 73.01,
+      "RMSE (MW)": 88.548,
+      "MAPE (%)": 17.57,
+      "WAPE (%)": 16.989,
+      "sMAPE (%)": 18.241,
+      "MBE (MW)": -20.429,
+      "R2": 0.0878
+    }
+  },
+  "leaderboard_market_issue_hour": {
+    "seasonal_naive_daytype": {
+      "MAE (MW)": 15.987,
+      "RMSE (MW)": 21.087,
+      "MAPE (%)": 3.818,
+      "WAPE (%)": 3.72,
+      "sMAPE (%)": 3.817,
+      "MBE (MW)": -0.413,
+      "R2": 0.9483
+    },
+    "prev_day_same_hour": {
+      "MAE (MW)": 18.653,
+      "RMSE (MW)": 24.081,
+      "MAPE (%)": 4.363,
+      "WAPE (%)": 4.341,
+      "sMAPE (%)": 4.359,
+      "MBE (MW)": -0.148,
+      "R2": 0.9325
+    },
+    "prev_week_same_hour": {
+      "MAE (MW)": 19.144,
+      "RMSE (MW)": 24.65,
+      "MAPE (%)": 4.571,
+      "WAPE (%)": 4.455,
+      "sMAPE (%)": 4.565,
+      "MBE (MW)": -0.676,
+      "R2": 0.9293
+    },
+    "seasonal_naive_4wk_avg": {
+      "MAE (MW)": 24.851,
+      "RMSE (MW)": 30.993,
+      "MAPE (%)": 6.016,
+      "WAPE (%)": 5.783,
+      "sMAPE (%)": 6.003,
+      "MBE (MW)": -1.33,
+      "R2": 0.8882
+    },
+    "naive_persistence": {
+      "MAE (MW)": 58.592,
+      "RMSE (MW)": 79.103,
+      "MAPE (%)": 16.398,
+      "WAPE (%)": 13.634,
+      "sMAPE (%)": 14.528,
+      "MBE (MW)": 13.583,
+      "R2": 0.272
+    }
+  },
+  "metrics_by_day_type_primary": {
+    "Holiday": {
+      "naive_persistence": {
+        "MAE (MW)": 60.861,
+        "RMSE (MW)": 73.621,
+        "MAPE (%)": 16.127,
+        "WAPE (%)": 15.27,
+        "sMAPE (%)": 15.234,
+        "MBE (MW)": 20.847,
+        "R2": 0.0709
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 32.352,
+        "RMSE (MW)": 38.422,
+        "MAPE (%)": 8.057,
+        "WAPE (%)": 8.117,
+        "sMAPE (%)": 7.654,
+        "MBE (MW)": 29.357,
+        "R2": 0.7469
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 39.052,
+        "RMSE (MW)": 45.949,
+        "MAPE (%)": 9.99,
+        "WAPE (%)": 9.798,
+        "sMAPE (%)": 9.347,
+        "MBE (MW)": 38.467,
+        "R2": 0.6381
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 43.01,
+        "RMSE (MW)": 55.5,
+        "MAPE (%)": 11.438,
+        "WAPE (%)": 10.791,
+        "sMAPE (%)": 11.44,
+        "MBE (MW)": -4.116,
+        "R2": 0.472
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 40.285,
+        "RMSE (MW)": 48.692,
+        "MAPE (%)": 10.684,
+        "WAPE (%)": 10.107,
+        "sMAPE (%)": 9.91,
+        "MBE (MW)": 36.338,
+        "R2": 0.5936
+      }
+    },
+    "Saturday": {
+      "naive_persistence": {
+        "MAE (MW)": 72.113,
+        "RMSE (MW)": 85.771,
+        "MAPE (%)": 17.662,
+        "WAPE (%)": 16.963,
+        "sMAPE (%)": 17.987,
+        "MBE (MW)": -11.734,
+        "R2": 0.0839
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 16.047,
+        "RMSE (MW)": 21.126,
+        "MAPE (%)": 3.81,
+        "WAPE (%)": 3.775,
+        "sMAPE (%)": 3.75,
+        "MBE (MW)": 9.255,
+        "R2": 0.9444
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 16.461,
+        "RMSE (MW)": 20.975,
+        "MAPE (%)": 4.055,
+        "WAPE (%)": 3.872,
+        "sMAPE (%)": 4.057,
+        "MBE (MW)": -0.581,
+        "R2": 0.9452
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 16.461,
+        "RMSE (MW)": 20.975,
+        "MAPE (%)": 4.055,
+        "WAPE (%)": 3.872,
+        "sMAPE (%)": 4.057,
+        "MBE (MW)": -0.581,
+        "R2": 0.9452
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 23.381,
+        "RMSE (MW)": 28.781,
+        "MAPE (%)": 5.722,
+        "WAPE (%)": 5.5,
+        "sMAPE (%)": 5.72,
+        "MBE (MW)": -0.944,
+        "R2": 0.8969
+      }
+    },
+    "Sunday": {
+      "naive_persistence": {
+        "MAE (MW)": 68.655,
+        "RMSE (MW)": 81.548,
+        "MAPE (%)": 17.784,
+        "WAPE (%)": 16.878,
+        "sMAPE (%)": 17.728,
+        "MBE (MW)": -3.746,
+        "R2": 0.1486
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 19.882,
+        "RMSE (MW)": 24.803,
+        "MAPE (%)": 5.043,
+        "WAPE (%)": 4.888,
+        "sMAPE (%)": 4.863,
+        "MBE (MW)": 17.002,
+        "R2": 0.9212
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 17.636,
+        "RMSE (MW)": 22.434,
+        "MAPE (%)": 4.42,
+        "WAPE (%)": 4.335,
+        "sMAPE (%)": 4.43,
+        "MBE (MW)": -1.672,
+        "R2": 0.9356
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 17.715,
+        "RMSE (MW)": 22.524,
+        "MAPE (%)": 4.438,
+        "WAPE (%)": 4.355,
+        "sMAPE (%)": 4.442,
+        "MBE (MW)": -0.818,
+        "R2": 0.935
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 23.459,
+        "RMSE (MW)": 29.476,
+        "MAPE (%)": 6.028,
+        "WAPE (%)": 5.767,
+        "sMAPE (%)": 6.019,
+        "MBE (MW)": -2.303,
+        "R2": 0.8888
+      }
+    },
+    "Weekday": {
+      "naive_persistence": {
+        "MAE (MW)": 74.397,
+        "RMSE (MW)": 90.797,
+        "MAPE (%)": 17.548,
+        "WAPE (%)": 17.059,
+        "sMAPE (%)": 18.478,
+        "MBE (MW)": -26.676,
+        "R2": 0.0596
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 17.02,
+        "RMSE (MW)": 22.014,
+        "MAPE (%)": 3.905,
+        "WAPE (%)": 3.903,
+        "sMAPE (%)": 3.968,
+        "MBE (MW)": -6.231,
+        "R2": 0.9447
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 19.447,
+        "RMSE (MW)": 24.927,
+        "MAPE (%)": 4.557,
+        "WAPE (%)": 4.459,
+        "sMAPE (%)": 4.565,
+        "MBE (MW)": -1.573,
+        "R2": 0.9291
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 13.979,
+        "RMSE (MW)": 17.909,
+        "MAPE (%)": 3.232,
+        "WAPE (%)": 3.205,
+        "sMAPE (%)": 3.231,
+        "MBE (MW)": -0.131,
+        "R2": 0.9634
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 25.005,
+        "RMSE (MW)": 31.099,
+        "MAPE (%)": 5.945,
+        "WAPE (%)": 5.733,
+        "sMAPE (%)": 5.951,
+        "MBE (MW)": -2.25,
+        "R2": 0.8897
+      }
+    }
+  },
+  "metrics_by_month_primary": {
+    "1": {
+      "naive_persistence": {
+        "MAE (MW)": 55.331,
+        "RMSE (MW)": 62.861,
+        "MAPE (%)": 11.478,
+        "WAPE (%)": 11.05,
+        "sMAPE (%)": 10.757,
+        "MBE (MW)": 42.406,
+        "R2": -0.9041
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 20.422,
+        "RMSE (MW)": 26.338,
+        "MAPE (%)": 4.106,
+        "WAPE (%)": 4.078,
+        "sMAPE (%)": 4.116,
+        "MBE (MW)": 0.747,
+        "R2": 0.6657
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 19.024,
+        "RMSE (MW)": 24.138,
+        "MAPE (%)": 3.833,
+        "WAPE (%)": 3.799,
+        "sMAPE (%)": 3.824,
+        "MBE (MW)": 1.81,
+        "R2": 0.7192
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 15.558,
+        "RMSE (MW)": 20.007,
+        "MAPE (%)": 3.121,
+        "WAPE (%)": 3.107,
+        "sMAPE (%)": 3.12,
+        "MBE (MW)": 1.536,
+        "R2": 0.8071
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 15.833,
+        "RMSE (MW)": 19.307,
+        "MAPE (%)": 3.19,
+        "WAPE (%)": 3.162,
+        "sMAPE (%)": 3.171,
+        "MBE (MW)": 2.166,
+        "R2": 0.8204
+      }
+    },
+    "2": {
+      "naive_persistence": {
+        "MAE (MW)": 43.345,
+        "RMSE (MW)": 50.986,
+        "MAPE (%)": 9.546,
+        "WAPE (%)": 9.288,
+        "sMAPE (%)": 9.15,
+        "MBE (MW)": 22.517,
+        "R2": -0.2775
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 17.872,
+        "RMSE (MW)": 22.158,
+        "MAPE (%)": 3.83,
+        "WAPE (%)": 3.83,
+        "sMAPE (%)": 3.826,
+        "MBE (MW)": 1.364,
+        "R2": 0.7587
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 16.565,
+        "RMSE (MW)": 20.031,
+        "MAPE (%)": 3.646,
+        "WAPE (%)": 3.55,
+        "sMAPE (%)": 3.583,
+        "MBE (MW)": 9.006,
+        "R2": 0.8028
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 15.545,
+        "RMSE (MW)": 18.963,
+        "MAPE (%)": 3.351,
+        "WAPE (%)": 3.331,
+        "sMAPE (%)": 3.318,
+        "MBE (MW)": 4.499,
+        "R2": 0.8233
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 23.307,
+        "RMSE (MW)": 28.159,
+        "MAPE (%)": 5.165,
+        "WAPE (%)": 4.994,
+        "sMAPE (%)": 4.974,
+        "MBE (MW)": 21.53,
+        "R2": 0.6103
+      }
+    },
+    "3": {
+      "naive_persistence": {
+        "MAE (MW)": 57.11,
+        "RMSE (MW)": 69.171,
+        "MAPE (%)": 13.887,
+        "WAPE (%)": 13.809,
+        "sMAPE (%)": 14.168,
+        "MBE (MW)": -19.704,
+        "R2": -0.0699
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 18.899,
+        "RMSE (MW)": 24.518,
+        "MAPE (%)": 4.538,
+        "WAPE (%)": 4.57,
+        "sMAPE (%)": 4.494,
+        "MBE (MW)": 3.257,
+        "R2": 0.8656
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 23.273,
+        "RMSE (MW)": 29.468,
+        "MAPE (%)": 5.85,
+        "WAPE (%)": 5.627,
+        "sMAPE (%)": 5.641,
+        "MBE (MW)": 14.728,
+        "R2": 0.8058
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 18.032,
+        "RMSE (MW)": 25.042,
+        "MAPE (%)": 4.584,
+        "WAPE (%)": 4.36,
+        "sMAPE (%)": 4.417,
+        "MBE (MW)": 9.329,
+        "R2": 0.8598
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 37.546,
+        "RMSE (MW)": 44.081,
+        "MAPE (%)": 9.928,
+        "WAPE (%)": 9.078,
+        "sMAPE (%)": 9.27,
+        "MBE (MW)": 32.537,
+        "R2": 0.5655
+      }
+    },
+    "4": {
+      "naive_persistence": {
+        "MAE (MW)": 85.457,
+        "RMSE (MW)": 100.072,
+        "MAPE (%)": 21.614,
+        "WAPE (%)": 22.225,
+        "sMAPE (%)": 23.125,
+        "MBE (MW)": -52.389,
+        "R2": -0.3788
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 16.133,
+        "RMSE (MW)": 20.504,
+        "MAPE (%)": 4.249,
+        "WAPE (%)": 4.196,
+        "sMAPE (%)": 4.285,
+        "MBE (MW)": -2.081,
+        "R2": 0.9421
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 19.42,
+        "RMSE (MW)": 26.535,
+        "MAPE (%)": 4.922,
+        "WAPE (%)": 5.051,
+        "sMAPE (%)": 4.988,
+        "MBE (MW)": -4.482,
+        "R2": 0.9031
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 13.325,
+        "RMSE (MW)": 19.022,
+        "MAPE (%)": 3.366,
+        "WAPE (%)": 3.465,
+        "sMAPE (%)": 3.399,
+        "MBE (MW)": -2.346,
+        "R2": 0.9502
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 27.53,
+        "RMSE (MW)": 32.702,
+        "MAPE (%)": 7.507,
+        "WAPE (%)": 7.16,
+        "sMAPE (%)": 7.317,
+        "MBE (MW)": 9.363,
+        "R2": 0.8528
+      }
+    },
+    "5": {
+      "naive_persistence": {
+        "MAE (MW)": 107.148,
+        "RMSE (MW)": 123.62,
+        "MAPE (%)": 26.002,
+        "WAPE (%)": 26.472,
+        "sMAPE (%)": 27.891,
+        "MBE (MW)": -65.668,
+        "R2": -0.4029
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 14.191,
+        "RMSE (MW)": 18.035,
+        "MAPE (%)": 3.604,
+        "WAPE (%)": 3.506,
+        "sMAPE (%)": 3.594,
+        "MBE (MW)": -0.134,
+        "R2": 0.9701
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 14.754,
+        "RMSE (MW)": 18.422,
+        "MAPE (%)": 3.76,
+        "WAPE (%)": 3.645,
+        "sMAPE (%)": 3.761,
+        "MBE (MW)": -0.809,
+        "R2": 0.9688
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 13.36,
+        "RMSE (MW)": 16.494,
+        "MAPE (%)": 3.444,
+        "WAPE (%)": 3.301,
+        "sMAPE (%)": 3.444,
+        "MBE (MW)": -0.21,
+        "R2": 0.975
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 16.259,
+        "RMSE (MW)": 22.166,
+        "MAPE (%)": 3.838,
+        "WAPE (%)": 4.017,
+        "sMAPE (%)": 3.914,
+        "MBE (MW)": -9.194,
+        "R2": 0.9549
+      }
+    },
+    "6": {
+      "naive_persistence": {
+        "MAE (MW)": 102.829,
+        "RMSE (MW)": 119.759,
+        "MAPE (%)": 24.572,
+        "WAPE (%)": 25.0,
+        "sMAPE (%)": 26.181,
+        "MBE (MW)": -60.82,
+        "R2": -0.3387
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 17.858,
+        "RMSE (MW)": 21.62,
+        "MAPE (%)": 4.479,
+        "WAPE (%)": 4.341,
+        "sMAPE (%)": 4.456,
+        "MBE (MW)": 1.239,
+        "R2": 0.9564
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 19.485,
+        "RMSE (MW)": 25.147,
+        "MAPE (%)": 4.829,
+        "WAPE (%)": 4.737,
+        "sMAPE (%)": 4.763,
+        "MBE (MW)": 4.439,
+        "R2": 0.941
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 17.043,
+        "RMSE (MW)": 21.143,
+        "MAPE (%)": 4.222,
+        "WAPE (%)": 4.143,
+        "sMAPE (%)": 4.191,
+        "MBE (MW)": 2.636,
+        "R2": 0.9583
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 19.209,
+        "RMSE (MW)": 23.954,
+        "MAPE (%)": 4.801,
+        "WAPE (%)": 4.67,
+        "sMAPE (%)": 4.806,
+        "MBE (MW)": -1.779,
+        "R2": 0.9464
+      }
+    },
+    "7": {
+      "naive_persistence": {
+        "MAE (MW)": 93.583,
+        "RMSE (MW)": 108.378,
+        "MAPE (%)": 24.682,
+        "WAPE (%)": 25.201,
+        "sMAPE (%)": 26.474,
+        "MBE (MW)": -57.601,
+        "R2": -0.3568
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 15.826,
+        "RMSE (MW)": 20.509,
+        "MAPE (%)": 4.254,
+        "WAPE (%)": 4.262,
+        "sMAPE (%)": 4.237,
+        "MBE (MW)": 1.192,
+        "R2": 0.9514
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 19.256,
+        "RMSE (MW)": 25.247,
+        "MAPE (%)": 5.31,
+        "WAPE (%)": 5.185,
+        "sMAPE (%)": 5.152,
+        "MBE (MW)": 9.75,
+        "R2": 0.9264
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 15.18,
+        "RMSE (MW)": 19.794,
+        "MAPE (%)": 4.155,
+        "WAPE (%)": 4.088,
+        "sMAPE (%)": 4.1,
+        "MBE (MW)": 3.431,
+        "R2": 0.9547
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 27.056,
+        "RMSE (MW)": 31.916,
+        "MAPE (%)": 7.421,
+        "WAPE (%)": 7.286,
+        "sMAPE (%)": 7.084,
+        "MBE (MW)": 25.86,
+        "R2": 0.8823
+      }
+    },
+    "8": {
+      "naive_persistence": {
+        "MAE (MW)": 88.151,
+        "RMSE (MW)": 101.96,
+        "MAPE (%)": 24.07,
+        "WAPE (%)": 24.482,
+        "sMAPE (%)": 25.718,
+        "MBE (MW)": -53.273,
+        "R2": -0.4043
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 18.018,
+        "RMSE (MW)": 24.271,
+        "MAPE (%)": 4.966,
+        "WAPE (%)": 5.004,
+        "sMAPE (%)": 4.964,
+        "MBE (MW)": -0.405,
+        "R2": 0.9204
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 16.255,
+        "RMSE (MW)": 22.475,
+        "MAPE (%)": 4.387,
+        "WAPE (%)": 4.514,
+        "sMAPE (%)": 4.461,
+        "MBE (MW)": -5.131,
+        "R2": 0.9318
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 13.704,
+        "RMSE (MW)": 18.471,
+        "MAPE (%)": 3.8,
+        "WAPE (%)": 3.806,
+        "sMAPE (%)": 3.809,
+        "MBE (MW)": -1.676,
+        "R2": 0.9539
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 19.326,
+        "RMSE (MW)": 24.737,
+        "MAPE (%)": 5.142,
+        "WAPE (%)": 5.367,
+        "sMAPE (%)": 5.156,
+        "MBE (MW)": -2.916,
+        "R2": 0.9173
+      }
+    },
+    "9": {
+      "naive_persistence": {
+        "MAE (MW)": 81.154,
+        "RMSE (MW)": 93.852,
+        "MAPE (%)": 20.689,
+        "WAPE (%)": 21.052,
+        "sMAPE (%)": 21.943,
+        "MBE (MW)": -47.759,
+        "R2": -0.3313
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 13.987,
+        "RMSE (MW)": 18.941,
+        "MAPE (%)": 3.597,
+        "WAPE (%)": 3.628,
+        "sMAPE (%)": 3.618,
+        "MBE (MW)": -1.921,
+        "R2": 0.9458
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 24.013,
+        "RMSE (MW)": 28.85,
+        "MAPE (%)": 6.182,
+        "WAPE (%)": 6.229,
+        "sMAPE (%)": 6.246,
+        "MBE (MW)": -8.572,
+        "R2": 0.8742
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 15.102,
+        "RMSE (MW)": 19.469,
+        "MAPE (%)": 3.902,
+        "WAPE (%)": 3.918,
+        "sMAPE (%)": 3.935,
+        "MBE (MW)": -4.064,
+        "R2": 0.9427
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 22.416,
+        "RMSE (MW)": 26.692,
+        "MAPE (%)": 5.92,
+        "WAPE (%)": 5.815,
+        "sMAPE (%)": 6.111,
+        "MBE (MW)": -13.576,
+        "R2": 0.8923
+      }
+    },
+    "10": {
+      "naive_persistence": {
+        "MAE (MW)": 55.469,
+        "RMSE (MW)": 67.42,
+        "MAPE (%)": 12.649,
+        "WAPE (%)": 12.634,
+        "sMAPE (%)": 12.931,
+        "MBE (MW)": -20.31,
+        "R2": 0.0011
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 18.171,
+        "RMSE (MW)": 23.779,
+        "MAPE (%)": 4.127,
+        "WAPE (%)": 4.139,
+        "sMAPE (%)": 4.163,
+        "MBE (MW)": -2.525,
+        "R2": 0.8757
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 22.644,
+        "RMSE (MW)": 27.839,
+        "MAPE (%)": 5.196,
+        "WAPE (%)": 5.157,
+        "sMAPE (%)": 5.359,
+        "MBE (MW)": -15.219,
+        "R2": 0.8297
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 16.893,
+        "RMSE (MW)": 22.002,
+        "MAPE (%)": 3.959,
+        "WAPE (%)": 3.848,
+        "sMAPE (%)": 4.071,
+        "MBE (MW)": -8.272,
+        "R2": 0.8936
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 37.743,
+        "RMSE (MW)": 42.928,
+        "MAPE (%)": 8.873,
+        "WAPE (%)": 8.596,
+        "sMAPE (%)": 9.424,
+        "MBE (MW)": -35.595,
+        "R2": 0.595
+      }
+    },
+    "11": {
+      "naive_persistence": {
+        "MAE (MW)": 48.952,
+        "RMSE (MW)": 56.584,
+        "MAPE (%)": 10.151,
+        "WAPE (%)": 9.875,
+        "sMAPE (%)": 9.679,
+        "MBE (MW)": 28.325,
+        "R2": -0.3847
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 20.46,
+        "RMSE (MW)": 25.454,
+        "MAPE (%)": 4.141,
+        "WAPE (%)": 4.128,
+        "sMAPE (%)": 4.154,
+        "MBE (MW)": 0.287,
+        "R2": 0.7198
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 19.978,
+        "RMSE (MW)": 25.157,
+        "MAPE (%)": 4.021,
+        "WAPE (%)": 4.03,
+        "sMAPE (%)": 4.09,
+        "MBE (MW)": -9.468,
+        "R2": 0.7263
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 16.042,
+        "RMSE (MW)": 19.917,
+        "MAPE (%)": 3.259,
+        "WAPE (%)": 3.236,
+        "sMAPE (%)": 3.284,
+        "MBE (MW)": -4.047,
+        "R2": 0.8284
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 32.836,
+        "RMSE (MW)": 39.313,
+        "MAPE (%)": 6.723,
+        "WAPE (%)": 6.624,
+        "sMAPE (%)": 7.06,
+        "MBE (MW)": -29.481,
+        "R2": 0.3316
+      }
+    },
+    "12": {
+      "naive_persistence": {
+        "MAE (MW)": 56.155,
+        "RMSE (MW)": 64.792,
+        "MAPE (%)": 11.09,
+        "WAPE (%)": 10.69,
+        "sMAPE (%)": 10.421,
+        "MBE (MW)": 40.808,
+        "R2": -0.8413
+      },
+      "prev_day_same_hour": {
+        "MAE (MW)": 19.012,
+        "RMSE (MW)": 24.622,
+        "MAPE (%)": 3.643,
+        "WAPE (%)": 3.619,
+        "sMAPE (%)": 3.654,
+        "MBE (MW)": -2.061,
+        "R2": 0.7341
+      },
+      "prev_week_same_hour": {
+        "MAE (MW)": 14.988,
+        "RMSE (MW)": 19.257,
+        "MAPE (%)": 2.873,
+        "WAPE (%)": 2.853,
+        "sMAPE (%)": 2.879,
+        "MBE (MW)": -3.689,
+        "R2": 0.8373
+      },
+      "seasonal_naive_daytype": {
+        "MAE (MW)": 15.167,
+        "RMSE (MW)": 23.061,
+        "MAPE (%)": 2.914,
+        "WAPE (%)": 2.887,
+        "sMAPE (%)": 2.987,
+        "MBE (MW)": -4.938,
+        "R2": 0.7667
+      },
+      "seasonal_naive_4wk_avg": {
+        "MAE (MW)": 18.969,
+        "RMSE (MW)": 23.041,
+        "MAPE (%)": 3.607,
+        "WAPE (%)": 3.611,
+        "sMAPE (%)": 3.67,
+        "MBE (MW)": -13.673,
+        "R2": 0.7671
+      }
+    }
+  }
+}

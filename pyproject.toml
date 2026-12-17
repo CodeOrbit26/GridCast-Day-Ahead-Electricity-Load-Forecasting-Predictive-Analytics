@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "day-ahead-load-forecaster"
+version = "1.0.0"
+description = "Reproducible, leakage-safe day-ahead electricity demand forecasting pipeline and CLI."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0,<4.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "joblib>=1.3",
+    "pyarrow>=14.0",
+    "matplotlib>=3.7",
+    "statsmodels>=0.14",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+notebooks = [
+    "jupyter>=1.0",
+    "nbformat>=5.9",
+    "nbconvert>=7.14",
+    "ipykernel>=6.29",
+]
+
+[project.scripts]
+forecast-load = "src.forecasting.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

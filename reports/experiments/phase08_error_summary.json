@@ -1,0 +1,82 @@
+{
+  "evaluation_scope": "2024 DayAheadExpandingCV Out-of-Fold (Tuned Exact GBR Trial #24 vs References)",
+  "holdout_2025_untouched": true,
+  "data_window": {
+    "start": "2024-01-01 00:00:00+05:30",
+    "end": "2024-12-31 23:00:00+05:30",
+    "total_hours": 8784,
+    "observed_hours": 8774,
+    "imputed_hours_excluded_from_metrics": 10
+  },
+  "overall_metrics_tuned_best": {
+    "MAE (MW)": 11.554,
+    "RMSE (MW)": 15.086,
+    "MAPE (%)": 2.82,
+    "WAPE (%)": 2.82,
+    "sMAPE (%)": 2.832,
+    "MBE (MW)": -2.314,
+    "R2": 0.9704
+  },
+  "residual_diagnostics": {
+    "n_observed_hours": 8774,
+    "n_imputed_excluded_hours": 10,
+    "mean_bias_mw": -2.314,
+    "median_bias_mw": -1.81,
+    "std_mw": 14.908,
+    "skewness": -0.157,
+    "excess_kurtosis": 0.884,
+    "quantiles_error_mw": {
+      "p001": -56.391,
+      "p010": -41.471,
+      "p050": -27.365,
+      "p250": -11.218,
+      "p500": -1.81,
+      "p750": 7.022,
+      "p950": 21.398,
+      "p990": 34.016,
+      "p999": 47.483
+    },
+    "quantiles_abs_error_mw": {
+      "p50": 9.145,
+      "p75": 16.357,
+      "p90": 24.7,
+      "p95": 30.792,
+      "p99": 43.161,
+      "p100": 70.347
+    },
+    "residual_autocorrelation": {
+      "lag_1h": 0.8131,
+      "lag_2h": 0.712,
+      "lag_3h": 0.6164,
+      "lag_24h": -0.0471,
+      "lag_48h": -0.0362,
+      "lag_168h": 0.0046
+    }
+  },
+  "thresholds": {
+    "demand_p10_mw": 265.83,
+    "demand_p90_mw": 513.8,
+    "demand_p95_mw": 540.4,
+    "jump_24h_p95_mw": 43.6,
+    "ramp_1h_p95_mw": 63.84
+  },
+  "top_4_model_feature_importance_sum": 0.9245,
+  "worst_day": {
+    "date": "2024-07-05",
+    "MAE (MW)": 35.48,
+    "MBE (MW)": 35.48,
+    "WAPE (%)": 10.548,
+    "Max AbsErr (MW)": 70.347,
+    "failure_category": "Unpredicted Weather Shock (Missing Forecast)"
+  },
+  "error_visualization_directory": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/error_analysis",
+  "figure_paths": {
+    "01_residual_timeseries": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/error_analysis/01_residual_timeseries.png",
+    "02_actual_vs_predicted_demand": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/error_analysis/02_actual_vs_predicted_demand.png",
+    "03_error_by_hour_heatmap": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/error_analysis/03_error_by_hour_heatmap.png",
+    "04_error_by_weekday_and_holidays": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/error_analysis/04_error_by_weekday_and_holidays.png",
+    "05_error_by_month_and_season": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/error_analysis/05_error_by_month_and_season.png",
+    "06_worst_forecast_days": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/error_analysis/06_worst_forecast_days.png",
+    "07_error_distribution_and_drivers": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/error_analysis/07_error_distribution_and_drivers.png"
+  }
+}

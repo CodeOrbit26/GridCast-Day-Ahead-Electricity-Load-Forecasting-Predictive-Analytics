@@ -1,0 +1,252 @@
+{
+  "analyzed_partition": "train_observed_only (<= 2024-12-31)",
+  "train_observed_rows": 16787,
+  "feature_count": 63,
+  "top_10_by_abs_corr_demand_mw": [
+    {
+      "feature": "load_latest_same_daytype_mw",
+      "pearson_demand_mw": 0.9718,
+      "spearman_demand_mw": 0.9624,
+      "pearson_target_ratio": 0.7688,
+      "spearman_target_ratio": 0.6423
+    },
+    {
+      "feature": "load_prev_day_same_hour_mw",
+      "pearson_demand_mw": 0.9687,
+      "spearman_demand_mw": 0.9568,
+      "pearson_target_ratio": 0.7347,
+      "spearman_target_ratio": 0.5947
+    },
+    {
+      "feature": "load_lag_48h_mw",
+      "pearson_demand_mw": 0.9591,
+      "spearman_demand_mw": 0.9441,
+      "pearson_target_ratio": 0.7499,
+      "spearman_target_ratio": 0.6158
+    },
+    {
+      "feature": "load_lag_72h_mw",
+      "pearson_demand_mw": 0.9587,
+      "spearman_demand_mw": 0.9432,
+      "pearson_target_ratio": 0.7604,
+      "spearman_target_ratio": 0.6299
+    },
+    {
+      "feature": "load_prev_week_same_hour_mw",
+      "pearson_demand_mw": 0.9577,
+      "spearman_demand_mw": 0.9427,
+      "pearson_target_ratio": 0.7678,
+      "spearman_target_ratio": 0.6421
+    },
+    {
+      "feature": "load_same_hour_4wk_mean_mw",
+      "pearson_demand_mw": 0.9391,
+      "spearman_demand_mw": 0.9172,
+      "pearson_target_ratio": 0.779,
+      "spearman_target_ratio": 0.6506
+    },
+    {
+      "feature": "load_lag_336h_mw",
+      "pearson_demand_mw": 0.9325,
+      "spearman_demand_mw": 0.9092,
+      "pearson_target_ratio": 0.764,
+      "spearman_target_ratio": 0.6372
+    },
+    {
+      "feature": "rel_load_prev_day_same_hour",
+      "pearson_demand_mw": 0.7836,
+      "spearman_demand_mw": 0.6284,
+      "pearson_target_ratio": 0.9569,
+      "spearman_target_ratio": 0.9236
+    },
+    {
+      "feature": "rel_load_latest_same_daytype",
+      "pearson_demand_mw": 0.7567,
+      "spearman_demand_mw": 0.6295,
+      "pearson_target_ratio": 0.9622,
+      "spearman_target_ratio": 0.9441
+    },
+    {
+      "feature": "rel_load_lag_48h",
+      "pearson_demand_mw": 0.7481,
+      "spearman_demand_mw": 0.6148,
+      "pearson_target_ratio": 0.9463,
+      "spearman_target_ratio": 0.9121
+    }
+  ],
+  "top_10_by_abs_corr_target_ratio": [
+    {
+      "feature": "rel_load_latest_same_daytype",
+      "pearson_demand_mw": 0.7567,
+      "spearman_demand_mw": 0.6295,
+      "pearson_target_ratio": 0.9622,
+      "spearman_target_ratio": 0.9441
+    },
+    {
+      "feature": "rel_load_prev_day_same_hour",
+      "pearson_demand_mw": 0.7836,
+      "spearman_demand_mw": 0.6284,
+      "pearson_target_ratio": 0.9569,
+      "spearman_target_ratio": 0.9236
+    },
+    {
+      "feature": "rel_load_lag_48h",
+      "pearson_demand_mw": 0.7481,
+      "spearman_demand_mw": 0.6148,
+      "pearson_target_ratio": 0.9463,
+      "spearman_target_ratio": 0.9121
+    },
+    {
+      "feature": "rel_load_prev_week_same_hour",
+      "pearson_demand_mw": 0.7255,
+      "spearman_demand_mw": 0.6048,
+      "pearson_target_ratio": 0.9436,
+      "spearman_target_ratio": 0.922
+    },
+    {
+      "feature": "load_same_hour_4wk_mean_mw",
+      "pearson_demand_mw": 0.9391,
+      "spearman_demand_mw": 0.9172,
+      "pearson_target_ratio": 0.779,
+      "spearman_target_ratio": 0.6506
+    },
+    {
+      "feature": "load_latest_same_daytype_mw",
+      "pearson_demand_mw": 0.9718,
+      "spearman_demand_mw": 0.9624,
+      "pearson_target_ratio": 0.7688,
+      "spearman_target_ratio": 0.6423
+    },
+    {
+      "feature": "load_prev_week_same_hour_mw",
+      "pearson_demand_mw": 0.9577,
+      "spearman_demand_mw": 0.9427,
+      "pearson_target_ratio": 0.7678,
+      "spearman_target_ratio": 0.6421
+    },
+    {
+      "feature": "load_lag_336h_mw",
+      "pearson_demand_mw": 0.9325,
+      "spearman_demand_mw": 0.9092,
+      "pearson_target_ratio": 0.764,
+      "spearman_target_ratio": 0.6372
+    },
+    {
+      "feature": "load_lag_72h_mw",
+      "pearson_demand_mw": 0.9587,
+      "spearman_demand_mw": 0.9432,
+      "pearson_target_ratio": 0.7604,
+      "spearman_target_ratio": 0.6299
+    },
+    {
+      "feature": "load_lag_48h_mw",
+      "pearson_demand_mw": 0.9591,
+      "spearman_demand_mw": 0.9441,
+      "pearson_target_ratio": 0.7499,
+      "spearman_target_ratio": 0.6158
+    }
+  ],
+  "collinear_pairs_ge_0_90_count": 77,
+  "collinear_pairs_ge_0_90": [
+    {
+      "feature_a": "hour",
+      "feature_b": "forecast_horizon_h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "month",
+      "feature_b": "day_of_year",
+      "abs_pearson_r": 0.9962
+    },
+    {
+      "feature_a": "load_at_issue_mw",
+      "feature_b": "load_issue_minus_1h_mw",
+      "abs_pearson_r": 0.9955
+    },
+    {
+      "feature_a": "temp_at_issue_c",
+      "feature_b": "temp_issue_roll24_mean_c",
+      "abs_pearson_r": 0.9893
+    },
+    {
+      "feature_a": "temp_at_issue_c",
+      "feature_b": "temp_issue_roll24_min_c",
+      "abs_pearson_r": 0.9871
+    },
+    {
+      "feature_a": "load_issue_roll24_min_mw",
+      "feature_b": "load_issue_roll168_min_mw",
+      "abs_pearson_r": 0.9855
+    },
+    {
+      "feature_a": "load_at_issue_mw",
+      "feature_b": "load_issue_roll24_min_mw",
+      "abs_pearson_r": 0.9846
+    },
+    {
+      "feature_a": "load_lag_336h_mw",
+      "feature_b": "load_same_hour_4wk_mean_mw",
+      "abs_pearson_r": 0.9837
+    },
+    {
+      "feature_a": "load_issue_minus_1h_mw",
+      "feature_b": "load_issue_roll24_mean_mw",
+      "abs_pearson_r": 0.9799
+    },
+    {
+      "feature_a": "load_issue_minus_1h_mw",
+      "feature_b": "load_issue_roll24_min_mw",
+      "abs_pearson_r": 0.9759
+    },
+    {
+      "feature_a": "humidity_at_issue_pct",
+      "feature_b": "humidity_issue_roll24_mean_pct",
+      "abs_pearson_r": 0.973
+    },
+    {
+      "feature_a": "temp_issue_roll24_mean_c",
+      "feature_b": "temp_issue_roll24_min_c",
+      "abs_pearson_r": 0.9729
+    },
+    {
+      "feature_a": "load_at_issue_mw",
+      "feature_b": "load_issue_roll168_min_mw",
+      "abs_pearson_r": 0.9722
+    },
+    {
+      "feature_a": "load_at_issue_mw",
+      "feature_b": "load_issue_roll24_mean_mw",
+      "abs_pearson_r": 0.9714
+    },
+    {
+      "feature_a": "load_prev_week_same_hour_mw",
+      "feature_b": "load_same_hour_4wk_mean_mw",
+      "abs_pearson_r": 0.9709
+    },
+    {
+      "feature_a": "load_issue_roll24_std_mw",
+      "feature_b": "load_issue_roll168_std_mw",
+      "abs_pearson_r": 0.9701
+    },
+    {
+      "feature_a": "load_prev_day_same_hour_mw",
+      "feature_b": "load_latest_same_daytype_mw",
+      "abs_pearson_r": 0.9689
+    },
+    {
+      "feature_a": "load_prev_day_same_hour_mw",
+      "feature_b": "load_lag_48h_mw",
+      "abs_pearson_r": 0.9686
+    },
+    {
+      "feature_a": "load_lag_48h_mw",
+      "feature_b": "load_lag_72h_mw",
+      "abs_pearson_r": 0.9686
+    },
+    {
+      "feature_a": "load_prev_week_same_hour_mw",
+      "feature_b": "load_latest_same_daytype_mw",
+      "abs_pearson_r": 0.9677
+    }
+  ]
+}

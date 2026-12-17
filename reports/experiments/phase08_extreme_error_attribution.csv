@@ -1,0 +1,13 @@
+threshold_mw,total_severe_hours,driver_bucket,count_hours,share_pct
+30,490,Holiday / Day-After-Holiday,34,6.94
+30,490,Upstream D-1 Imputed Gap,2,0.41
+30,490,Unpredicted Weather Shock (|ΔT| >= 1.5C),229,46.73
+30,490,Large 24h Load Shift (>= P95) w/o Holiday or ΔT,56,11.43
+30,490,Extreme Evening Peak (>= P90 Load),67,13.67
+30,490,Unexplained Remaining Variance,102,20.82
+40,136,Holiday / Day-After-Holiday,5,3.68
+40,136,Upstream D-1 Imputed Gap,0,0.0
+40,136,Unpredicted Weather Shock (|ΔT| >= 1.5C),79,58.09
+40,136,Large 24h Load Shift (>= P95) w/o Holiday or ΔT,23,16.91
+40,136,Extreme Evening Peak (>= P90 Load),19,13.97
+40,136,Unexplained Remaining Variance,10,7.35

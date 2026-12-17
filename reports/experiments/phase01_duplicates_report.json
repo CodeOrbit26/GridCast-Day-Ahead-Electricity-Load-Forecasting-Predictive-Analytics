@@ -1,0 +1,7 @@
+{
+  "exact_duplicate_rows_in_raw": 0,
+  "duplicate_timestamp_excess_count": 0,
+  "unique_duplicated_timestamps": 0,
+  "conflicting_duplicate_timestamps": [],
+  "status": "PASS"
+}

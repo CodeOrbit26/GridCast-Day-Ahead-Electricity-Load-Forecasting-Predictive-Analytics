@@ -1,0 +1,5 @@
+diurnal_window,n_hours,actual_mean_mw,pred_mean_mw,actual_max_mw,MAE (MW),RMSE (MW),MAPE (%),WAPE (%),MBE (MW),P95 AbsErr (MW),Max AbsErr (MW),Untuned HistGBR MAE (MW),Raw-MW HistGBR MAE (MW),Seasonal Naive MAE (MW),Gain vs Naive (%)
+Night Trough (01-05h),1828,320.984,320.999,537.2,7.896,10.181,2.577,2.46,0.015,20.276,35.84,8.068,8.364,13.098,39.71
+Morning Ramp (07-10h),1462,422.961,420.538,543.9,11.393,14.266,2.699,2.694,-2.423,27.499,47.457,11.299,11.519,15.403,26.03
+Daytime Transition,3655,405.627,403.47,576.9,11.455,14.689,2.831,2.824,-2.158,29.896,68.829,11.487,11.611,15.071,23.99
+Evening Peak (18-22h),1829,495.779,490.91,631.6,15.536,19.856,3.138,3.134,-4.869,40.507,70.347,15.634,16.101,18.966,18.08

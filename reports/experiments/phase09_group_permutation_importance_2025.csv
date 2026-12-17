@@ -1,0 +1,7 @@
+feature_group,n_features,group_perm_mae_increase_mw,group_perm_mae_std_mw
+Historical Load Ratios (5 cols),5,67.636,0.6289
+"Calendar, Weekday & Holidays (14 cols)",14,2.5569,0.0519
+Raw Historical & Rolling Load MW (20 cols),20,1.7038,0.0365
+Pre-Issue Weather & Degree-Hours (15 cols),15,0.6595,0.0361
+Cyclical Encodings (8 cols),8,0.3988,0.0221
+Forecast Horizon Indicator (1 col),1,0.1864,0.0053

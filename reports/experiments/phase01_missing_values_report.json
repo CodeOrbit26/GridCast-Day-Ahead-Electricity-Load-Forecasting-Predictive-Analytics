@@ -1,0 +1,153 @@
+{
+  "total_rows": 26304,
+  "per_column": {
+    "demand_mw": {
+      "missing_count": 52,
+      "missing_pct": 0.1977,
+      "non_null_count": 26252
+    },
+    "temperature_c": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 26304
+    },
+    "humidity_pct": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 26304
+    },
+    "is_holiday": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 26304
+    }
+  },
+  "target_missing_by_year": {
+    "2023": {
+      "total_hours": 8760,
+      "non_null_demand_hours": 8733,
+      "missing_demand_hours": 27
+    },
+    "2024": {
+      "total_hours": 8784,
+      "non_null_demand_hours": 8774,
+      "missing_demand_hours": 10
+    },
+    "2025": {
+      "total_hours": 8760,
+      "non_null_demand_hours": 8745,
+      "missing_demand_hours": 15
+    }
+  },
+  "target_missing_block_count": 12,
+  "target_missing_blocks": [
+    {
+      "block_id": 1,
+      "start": "2023-05-18T03:00:00+05:30",
+      "end": "2023-05-18T08:00:00+05:30",
+      "duration_hours": 6,
+      "start_year": 2023,
+      "spans_midnight": false,
+      "spans_year_boundary": false
+    },
+    {
+      "block_id": 2,
+      "start": "2023-05-27T21:00:00+05:30",
+      "end": "2023-05-28T01:00:00+05:30",
+      "duration_hours": 5,
+      "start_year": 2023,
+      "spans_midnight": true,
+      "spans_year_boundary": false
+    },
+    {
+      "block_id": 3,
+      "start": "2023-08-01T03:00:00+05:30",
+      "end": "2023-08-01T08:00:00+05:30",
+      "duration_hours": 6,
+      "start_year": 2023,
+      "spans_midnight": false,
+      "spans_year_boundary": false
+    },
+    {
+      "block_id": 4,
+      "start": "2023-10-05T22:00:00+05:30",
+      "end": "2023-10-06T02:00:00+05:30",
+      "duration_hours": 5,
+      "start_year": 2023,
+      "spans_midnight": true,
+      "spans_year_boundary": false
+    },
+    {
+      "block_id": 5,
+      "start": "2023-11-06T17:00:00+05:30",
+      "end": "2023-11-06T21:00:00+05:30",
+      "duration_hours": 5,
+      "start_year": 2023,
+      "spans_midnight": false,
+      "spans_year_boundary": false
+    },
+    {
+      "block_id": 6,
+      "start": "2024-04-30T22:00:00+05:30",
+      "end": "2024-05-01T02:00:00+05:30",
+      "duration_hours": 5,
+      "start_year": 2024,
+      "spans_midnight": true,
+      "spans_year_boundary": false
+    },
+    {
+      "block_id": 7,
+      "start": "2024-11-19T15:00:00+05:30",
+      "end": "2024-11-19T17:00:00+05:30",
+      "duration_hours": 3,
+      "start_year": 2024,
+      "spans_midnight": false,
+      "spans_year_boundary": false
+    },
+    {
+      "block_id": 8,
+      "start": "2024-12-20T07:00:00+05:30",
+      "end": "2024-12-20T08:00:00+05:30",
+      "duration_hours": 2,
+      "start_year": 2024,
+      "spans_midnight": false,
+      "spans_year_boundary": false
+    },
+    {
+      "block_id": 9,
+      "start": "2025-04-11T00:00:00+05:30",
+      "end": "2025-04-11T01:00:00+05:30",
+      "duration_hours": 2,
+      "start_year": 2025,
+      "spans_midnight": false,
+      "spans_year_boundary": false
+    },
+    {
+      "block_id": 10,
+      "start": "2025-05-30T09:00:00+05:30",
+      "end": "2025-05-30T14:00:00+05:30",
+      "duration_hours": 6,
+      "start_year": 2025,
+      "spans_midnight": false,
+      "spans_year_boundary": false
+    },
+    {
+      "block_id": 11,
+      "start": "2025-06-17T07:00:00+05:30",
+      "end": "2025-06-17T10:00:00+05:30",
+      "duration_hours": 4,
+      "start_year": 2025,
+      "spans_midnight": false,
+      "spans_year_boundary": false
+    },
+    {
+      "block_id": 12,
+      "start": "2025-06-22T16:00:00+05:30",
+      "end": "2025-06-22T18:00:00+05:30",
+      "duration_hours": 3,
+      "start_year": 2025,
+      "spans_midnight": false,
+      "spans_year_boundary": false
+    }
+  ]
+}

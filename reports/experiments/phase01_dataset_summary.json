@@ -1,0 +1,62 @@
+{
+  "source_path": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/data/raw/regional_demand_hourly.csv",
+  "source_sha256": "062af381034955ff220fa01c459674ee17ac89d2004bd4f6902b104845d1ce13",
+  "file_size_bytes": 946099,
+  "timezone": "Asia/Kolkata",
+  "frequency": "h",
+  "raw_rows": 26304,
+  "clean_rows": 26304,
+  "start_timestamp": "2023-01-01T00:00:00+05:30",
+  "end_timestamp": "2025-12-31T23:00:00+05:30",
+  "columns": {
+    "demand_mw": "float64",
+    "demand_mw_raw": "float64",
+    "is_demand_imputed": "bool",
+    "is_demand_outlier_iqr": "bool",
+    "is_demand_outlier_hourly_z": "bool",
+    "temperature_c": "float64",
+    "humidity_pct": "int64",
+    "is_holiday": "int64"
+  },
+  "target_stats_clean": {
+    "mean_mw": 410.03,
+    "std_mw": 89.57,
+    "min_mw": 169.4,
+    "q25_mw": 362.2,
+    "median_mw": 418.4,
+    "q75_mw": 471.6,
+    "max_mw": 675.0
+  },
+  "yearly_breakdown": {
+    "2023": {
+      "hours": 8760,
+      "raw_non_null_hours": 8733,
+      "imputed_hours": 27,
+      "mean_mw": 390.69,
+      "std_mw": 83.86,
+      "min_mw": 169.4,
+      "max_mw": 604.2,
+      "holiday_days": 8
+    },
+    "2024": {
+      "hours": 8784,
+      "raw_non_null_hours": 8774,
+      "imputed_hours": 10,
+      "mean_mw": 409.65,
+      "std_mw": 87.67,
+      "min_mw": 188.6,
+      "max_mw": 631.6,
+      "holiday_days": 8
+    },
+    "2025": {
+      "hours": 8760,
+      "raw_non_null_hours": 8745,
+      "imputed_hours": 15,
+      "mean_mw": 429.74,
+      "std_mw": 92.68,
+      "min_mw": 192.2,
+      "max_mw": 675.0,
+      "holiday_days": 7
+    }
+  }
+}

@@ -1,0 +1,67 @@
+name,family,availability,source_column,formula_or_rule,purpose,included_in_model
+hour,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,timestamp,timestamp.hour (0..23),Captures discrete diurnal demand regime and peak/trough transitions.,True
+day_of_week,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,timestamp,timestamp.dayofweek (0=Mon..6=Sun),Distinguishes weekday commercial activity from Saturday/Sunday reductions.,True
+day_of_month,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,timestamp,timestamp.day (1..31),Captures within-month seasonal transition progression.,True
+month,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,timestamp,timestamp.month (1..12),Captures monthly agricultural pumping and cooling seasonality.,True
+day_of_year,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,timestamp,timestamp.dayofyear (1..366),Fine-grained annual seasonal position.,True
+is_weekend,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,timestamp,1 if dayofweek >= 5 else 0,Binary weekend indicator.,True
+is_holiday,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,is_holiday,Deterministic target-day public holiday calendar flag (0/1),Models the ~9% average load reduction on public holidays.,True
+prev_day_is_holiday,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,is_holiday,is_holiday shifted +24h (whether calendar day D-1 was a holiday),Prevents under-forecasting on day-after-holiday recovery days when lags reflect holiday load.,True
+next_day_is_holiday,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,is_holiday,is_holiday shifted -24h (whether calendar day D+1 is a known holiday),Captures pre-holiday evening behavior shifts from deterministic calendar.,True
+season_code,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,timestamp,"0=Winter (Dec-Feb), 1=Summer (Mar-May), 2=Monsoon (Jun-Sep), 3=Post-monsoon (Oct-Nov)",Discrete regional climate regime code.,True
+is_season_winter,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,timestamp,"1 if month in {12, 1, 2} else 0",Indicator for winter agricultural pumping and cold-morning demand regime.,True
+is_season_summer,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,timestamp,"1 if month in {3, 4, 5} else 0",Indicator for dry summer cooling regime.,True
+is_season_monsoon,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,timestamp,"1 if month in {6, 7, 8, 9} else 0",Indicator for humid monsoon regime.,True
+is_season_post_monsoon,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,timestamp,"1 if month in {10, 11} else 0",Indicator for post-monsoon agricultural ramp-up.,True
+forecast_horizon_h,A_Calendar,FUTURE_KNOWN_DETERMINISTIC,timestamp,(target_ts - issue_ts) in hours (1..24 when issue_hour=23),Encodes forecast lead time from the D-1 origin.,True
+hour_sin,C_Cyclical,FUTURE_KNOWN_DETERMINISTIC,timestamp,sin(2 * pi * hour / 24),Smooth periodic hour encoding bridging 23:00 and 00:00.,True
+hour_cos,C_Cyclical,FUTURE_KNOWN_DETERMINISTIC,timestamp,cos(2 * pi * hour / 24),Orthogonal periodic hour encoding.,True
+dow_sin,C_Cyclical,FUTURE_KNOWN_DETERMINISTIC,timestamp,sin(2 * pi * day_of_week / 7),Smooth weekly periodicity bridging Sunday and Monday.,True
+dow_cos,C_Cyclical,FUTURE_KNOWN_DETERMINISTIC,timestamp,cos(2 * pi * day_of_week / 7),Orthogonal weekly periodicity.,True
+month_sin,C_Cyclical,FUTURE_KNOWN_DETERMINISTIC,timestamp,sin(2 * pi * (month - 1) / 12),Smooth annual monthly periodicity bridging December and January.,True
+month_cos,C_Cyclical,FUTURE_KNOWN_DETERMINISTIC,timestamp,cos(2 * pi * (month - 1) / 12),Orthogonal annual monthly periodicity.,True
+doy_sin,C_Cyclical,FUTURE_KNOWN_DETERMINISTIC,timestamp,sin(2 * pi * day_of_year / 365.25),Continuous annual seasonal phase.,True
+doy_cos,C_Cyclical,FUTURE_KNOWN_DETERMINISTIC,timestamp,cos(2 * pi * day_of_year / 365.25),Orthogonal continuous annual phase.,True
+load_at_issue_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,demand_mw(t_issue); equals previous-hour load for 00:00 when issue_hour=23,Operational substitute for previous-hour load anchored safely at forecast origin.,True
+load_issue_minus_1h_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,demand_mw(t_issue - 1h),Penultimate observed load prior to issue time.,True
+load_issue_1h_change_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,demand_mw(t_issue) - demand_mw(t_issue - 1h),Short-term ramp direction immediately preceding forecast origin.,True
+load_prev_day_same_hour_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,"Latest observed y(D-k, h) <= t_issue (exact lag 24h when issue_hour=23)",Strongest single-day persistence anchor at the matching hour of day.,True
+load_lag_48h_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,demand_mw(t - 48h),Two-day same-hour persistence anchor.,True
+load_lag_72h_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,demand_mw(t - 72h),Three-day same-hour anchor.,True
+load_prev_week_same_hour_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,demand_mw(t - 168h),Same weekday and hour one week prior.,True
+load_lag_336h_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,demand_mw(t - 336h),Same weekday and hour two weeks prior.,True
+load_same_hour_4wk_mean_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,"Mean of lags 168h, 336h, 504h, 672h",Smoothed multi-week baseline for the target weekday and hour.,True
+load_latest_same_daytype_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,Same-hour demand from most recent complete historical day <= t_issue matching day-type,Carries the strongest Phase 03 day-type baseline signal directly into ML models.,True
+load_issue_roll24_mean_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,Rolling 24h mean ending at t_issue,Causal recent daily demand level anchor (also used for trend-safe target normalization).,True
+load_issue_roll24_std_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,Rolling 24h std ending at t_issue,Captures recent intra-day load variability prior to issue time.,True
+load_issue_roll24_min_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,Rolling 24h min ending at t_issue,Recent overnight base-load floor prior to issue time.,True
+load_issue_roll24_max_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,Rolling 24h max ending at t_issue,Recent 24h peak demand prior to issue time.,True
+load_issue_roll168_mean_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,Rolling 168h mean ending at t_issue,Recent weekly average load level prior to issue time.,True
+load_issue_roll168_std_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,Rolling 168h std ending at t_issue,Recent weekly volatility.,True
+load_issue_roll168_min_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,Rolling 168h min ending at t_issue,Weekly minimum load floor prior to issue time.,True
+load_issue_roll168_max_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,Rolling 168h max ending at t_issue,Weekly peak demand prior to issue time.,True
+load_issue_roll30d_peak_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,Rolling 720h (30-day) max ending at t_issue,Recent monthly peak demand ceiling observed prior to issue time.,True
+load_hist_expanding_peak_mw,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,Expanding max demand observed up to t_issue,All-time historical peak demand strictly up to forecast origin.,True
+rel_load_at_issue,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,load_at_issue_mw / load_issue_roll24_mean_mw,Dimensionless position of issue-hour load relative to recent 24h mean.,True
+rel_load_prev_day_same_hour,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,load_prev_day_same_hour_mw / load_issue_roll24_mean_mw,Scale-free diurnal shape ratio from prior day (enables trend extrapolation).,True
+rel_load_lag_48h,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,load_lag_48h_mw / load_issue_roll24_mean_mw,Scale-free 48h lag shape ratio.,True
+rel_load_prev_week_same_hour,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,load_prev_week_same_hour_mw / load_issue_roll24_mean_mw,Scale-free 168h lag shape ratio.,True
+rel_load_latest_same_daytype,B_Historical_Load,HISTORICAL_OBSERVED_PRE_ISSUE,demand_mw,load_latest_same_daytype_mw / load_issue_roll24_mean_mw,Scale-free day-type template shape ratio.,True
+temp_at_issue_c,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,temperature_c,temperature_c(t_issue),Latest observed ambient temperature at forecast issue time.,True
+humidity_at_issue_pct,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,humidity_pct,humidity_pct(t_issue),Latest observed relative humidity at forecast issue time.,True
+temp_prev_day_same_hour_c,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,temperature_c,"Latest observed T(D-k, h) <= t_issue (lag 24h when issue_hour=23)",Causal proxy for target-hour temperature leveraging AR(1) weather persistence.,True
+humidity_prev_day_same_hour_pct,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,humidity_pct,"Latest observed RH(D-k, h) <= t_issue",Causal proxy for target-hour relative humidity.,True
+temp_lag_168h_c,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,temperature_c,temperature_c(t - 168h),Prior week same-hour temperature reference for multi-day heat/cold spells.,True
+temp_issue_roll24_mean_c,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,temperature_c,Rolling 24h mean temperature ending at t_issue,Recent daily thermal regime prior to forecast origin.,True
+temp_issue_roll24_max_c,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,temperature_c,Rolling 24h max temperature ending at t_issue,Captures recent afternoon heat-wave intensity.,True
+temp_issue_roll24_min_c,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,temperature_c,Rolling 24h min temperature ending at t_issue,Captures recent cold morning intensity.,True
+temp_issue_roll24_range_c,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,temperature_c,temp_issue_roll24_max_c - temp_issue_roll24_min_c,"Diurnal thermal swing (large in dry summer/winter, small during monsoon).",True
+temp_issue_24h_delta_c,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,temperature_c,temperature_c(t_issue) - temperature_c(t_issue - 24h),Recent 24h warming/cooling momentum at forecast origin.,True
+humidity_issue_roll24_mean_pct,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,humidity_pct,Rolling 24h mean humidity ending at t_issue,Recent daily moisture/monsoon indicator prior to issue time.,True
+cdh_prev_day_same_hour,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,temperature_c,"max(temp_prev_day_same_hour_c - 26.0, 0.0)",Non-linear cooling degree hours proxy anchored on pre-issue observed weather.,True
+hdd_prev_day_same_hour,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,temperature_c,"max(14.0 - temp_prev_day_same_hour_c, 0.0)",Non-linear heating degree hours proxy anchored on pre-issue observed weather.,True
+cdh_issue_roll24_mean,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,temperature_c,"max(temp_issue_roll24_mean_c - 26.0, 0.0)",Daily cooling stress level strictly prior to issue time.,True
+cdh_x_humidity_prev_day,D_External_Weather,HISTORICAL_OBSERVED_PRE_ISSUE,"temperature_c, humidity_pct",cdh_prev_day_same_hour * humidity_prev_day_same_hour_pct,Captures latent/sensible cooling load amplification in humid heat.,True
+demand_mw_t_minus_1h,BLOCKED_LEAKAGE,BLOCKED_FUTURE_REALIZED,demand_mw,demand_mw(t - 1h),BLOCKED: leaks future day-D actual demand for target horizons +2h..+24h.,False
+temperature_c_target_realized,BLOCKED_LEAKAGE,BLOCKED_FUTURE_REALIZED,temperature_c,"temperature_c(D, h) observed at target hour","BLOCKED: realized future weather observation, not an NWP weather forecast available at D-1.",False
+humidity_pct_target_realized,BLOCKED_LEAKAGE,BLOCKED_FUTURE_REALIZED,humidity_pct,"humidity_pct(D, h) observed at target hour","BLOCKED: realized future humidity observation, not available at D-1 issue time.",False

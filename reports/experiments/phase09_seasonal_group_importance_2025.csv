@@ -1,0 +1,25 @@
+feature_group,n_features,group_perm_mae_increase_mw,group_perm_mae_std_mw,season
+Historical Load Ratios (5 cols),5,34.8784,0.726,Winter
+"Calendar, Weekday & Holidays (14 cols)",14,2.4189,0.0149,Winter
+Raw Historical & Rolling Load MW (20 cols),20,0.646,0.0364,Winter
+Cyclical Encodings (8 cols),8,0.2391,0.0161,Winter
+Forecast Horizon Indicator (1 col),1,0.1368,0.024,Winter
+Pre-Issue Weather & Degree-Hours (15 cols),15,-0.0284,0.0243,Winter
+Historical Load Ratios (5 cols),5,77.3472,0.6464,Summer
+"Calendar, Weekday & Holidays (14 cols)",14,3.2633,0.0546,Summer
+Raw Historical & Rolling Load MW (20 cols),20,1.0296,0.0596,Summer
+Pre-Issue Weather & Degree-Hours (15 cols),15,0.86,0.1035,Summer
+Cyclical Encodings (8 cols),8,0.3974,0.058,Summer
+Forecast Horizon Indicator (1 col),1,0.2404,0.0068,Summer
+Historical Load Ratios (5 cols),5,80.3516,1.1792,Monsoon
+Raw Historical & Rolling Load MW (20 cols),20,1.8512,0.1005,Monsoon
+"Calendar, Weekday & Holidays (14 cols)",14,1.8203,0.0848,Monsoon
+Pre-Issue Weather & Degree-Hours (15 cols),15,0.6183,0.0961,Monsoon
+Cyclical Encodings (8 cols),8,0.3413,0.0304,Monsoon
+Forecast Horizon Indicator (1 col),1,0.1455,0.0097,Monsoon
+Historical Load Ratios (5 cols),5,46.9129,0.2832,Post-monsoon
+"Calendar, Weekday & Holidays (14 cols)",14,2.5321,0.3588,Post-monsoon
+Raw Historical & Rolling Load MW (20 cols),20,0.7615,0.0893,Post-monsoon
+Cyclical Encodings (8 cols),8,0.2995,0.0201,Post-monsoon
+Pre-Issue Weather & Degree-Hours (15 cols),15,0.2644,0.0523,Post-monsoon
+Forecast Horizon Indicator (1 col),1,0.2102,0.0176,Post-monsoon

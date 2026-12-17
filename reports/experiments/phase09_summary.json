@@ -1,0 +1,258 @@
+{
+  "evaluation_status": "ONE-TIME FINAL HOLDOUT EVALUATION COMPLETED (CONFIGURATION FROZEN PRIOR TO TEST)",
+  "selected_model": "tuned_gbr_trial24",
+  "frozen_config": {
+    "selected_by": "Lowest 2024 DayAheadExpandingCV Pooled MAE (MW) \u2014 2025 Holdout Untouched",
+    "trial_id": 24,
+    "family": "GradientBoostingRegressor",
+    "target_mode": "ratio",
+    "params": {
+      "subsample": 0.7,
+      "n_estimators": 300,
+      "min_samples_leaf": 15,
+      "max_features": 0.5,
+      "max_depth": 5,
+      "loss": "squared_error",
+      "learning_rate": 0.05,
+      "random_state": 42
+    },
+    "feature_cols": [
+      "hour",
+      "day_of_week",
+      "day_of_month",
+      "month",
+      "day_of_year",
+      "is_weekend",
+      "is_holiday",
+      "prev_day_is_holiday",
+      "next_day_is_holiday",
+      "season_code",
+      "is_season_winter",
+      "is_season_summer",
+      "is_season_monsoon",
+      "is_season_post_monsoon",
+      "forecast_horizon_h",
+      "hour_sin",
+      "hour_cos",
+      "dow_sin",
+      "dow_cos",
+      "month_sin",
+      "month_cos",
+      "doy_sin",
+      "doy_cos",
+      "load_at_issue_mw",
+      "load_issue_minus_1h_mw",
+      "load_issue_1h_change_mw",
+      "load_prev_day_same_hour_mw",
+      "load_lag_48h_mw",
+      "load_lag_72h_mw",
+      "load_prev_week_same_hour_mw",
+      "load_lag_336h_mw",
+      "load_same_hour_4wk_mean_mw",
+      "load_latest_same_daytype_mw",
+      "load_issue_roll24_mean_mw",
+      "load_issue_roll24_std_mw",
+      "load_issue_roll24_min_mw",
+      "load_issue_roll24_max_mw",
+      "load_issue_roll168_mean_mw",
+      "load_issue_roll168_std_mw",
+      "load_issue_roll168_min_mw",
+      "load_issue_roll168_max_mw",
+      "load_issue_roll30d_peak_mw",
+      "load_hist_expanding_peak_mw",
+      "rel_load_at_issue",
+      "rel_load_prev_day_same_hour",
+      "rel_load_lag_48h",
+      "rel_load_prev_week_same_hour",
+      "rel_load_latest_same_daytype",
+      "temp_at_issue_c",
+      "humidity_at_issue_pct",
+      "temp_prev_day_same_hour_c",
+      "humidity_prev_day_same_hour_pct",
+      "temp_lag_168h_c",
+      "temp_issue_roll24_mean_c",
+      "temp_issue_roll24_max_c",
+      "temp_issue_roll24_min_c",
+      "temp_issue_roll24_range_c",
+      "temp_issue_24h_delta_c",
+      "humidity_issue_roll24_mean_pct",
+      "cdh_prev_day_same_hour",
+      "hdd_prev_day_same_hour",
+      "cdh_issue_roll24_mean",
+      "cdh_x_humidity_prev_day"
+    ],
+    "cv_metrics": {
+      "MAE (MW)": 11.554,
+      "RMSE (MW)": 15.086,
+      "MAPE (%)": 2.82,
+      "WAPE (%)": 2.82,
+      "sMAPE (%)": 2.832,
+      "MBE (MW)": -2.314,
+      "R2": 0.9704
+    },
+    "cv_total_fit_seconds": 103.012,
+    "full_2023_2024_fit_seconds": 17.246,
+    "train_pool_range": [
+      "2023-01-31T00:00:00+05:30",
+      "2024-12-31T23:00:00+05:30"
+    ],
+    "holdout_2025_untouched": true
+  },
+  "test_window": {
+    "start": "2025-01-01 00:00:00+05:30",
+    "end": "2025-12-31 23:00:00+05:30",
+    "n_days": 365,
+    "total_hours": 8760,
+    "observed_hours": 8745,
+    "imputed_hours_excluded_from_metrics": 15
+  },
+  "final_test_metrics_tuned_best": {
+    "MAE (MW)": 11.874,
+    "RMSE (MW)": 15.346,
+    "MAPE (%)": 2.764,
+    "WAPE (%)": 2.763,
+    "sMAPE (%)": 2.781,
+    "MBE (MW)": -3.018,
+    "R2": 0.9726
+  },
+  "best_baseline_test_metrics": {
+    "MAE (MW)": 15.412,
+    "RMSE (MW)": 20.416,
+    "MAPE (%)": 3.675,
+    "WAPE (%)": 3.587,
+    "sMAPE (%)": 3.675,
+    "MBE (MW)": -0.368,
+    "R2": 0.9515
+  },
+  "improvement_vs_best_baseline": {
+    "mae_reduction_mw": 3.538,
+    "mae_reduction_pct": 22.96,
+    "rmse_reduction_pct": 24.83
+  },
+  "stability_stats": {
+    "n_test_days": 365,
+    "daily_mae_mean_mw": 11.872,
+    "daily_mae_std_mw": 5.109,
+    "daily_mae_median_mw": 10.599,
+    "daily_mae_iqr_mw": 6.176,
+    "daily_mae_p90_mw": 18.804,
+    "daily_mae_p95_mw": 21.447,
+    "daily_mae_min_mw": 4.459,
+    "daily_mae_max_mw": 37.452,
+    "pct_days_mae_le_15mw": 76.71,
+    "pct_days_mae_le_20mw": 92.05,
+    "daily_peak_mag_mae_mw": 17.543,
+    "daily_peak_mag_mbe_mw": -9.129,
+    "peak_hour_exact_match_pct": 84.11,
+    "peak_hour_within_1h_pct": 99.73
+  },
+  "peak_exceedance_2025_vs_2024": {
+    "n_hours": 36,
+    "train_peak_mw": 631.6,
+    "test_max_mw": 675.0,
+    "tuned_gbr_mae_mw": 26.077,
+    "tuned_gbr_mbe_mw": -23.985,
+    "raw_hgbr_mae_mw": 49.738,
+    "raw_hgbr_mbe_mw": -49.738,
+    "naive_mae_mw": 24.283
+  },
+  "explainability": {
+    "shap_compatible_in_env": false,
+    "methods_used": [
+      "Tree Impurity Feature Importances (.feature_importances_)",
+      "Out-of-Sample MW Permutation Importance (individual & correlated-family group permutation)",
+      "Period-by-Period Seasonal Rank Stability (Spearman rho across Winter/Summer/Monsoon/Post-monsoon & 2024 vs 2025)",
+      "2D Partial Dependence Interactions"
+    ],
+    "top_5_perm_features": [
+      {
+        "feature": "rel_load_prev_day_same_hour",
+        "perm_mae_increase_mean_mw": 20.9002,
+        "tree_impurity_importance": 0.41183
+      },
+      {
+        "feature": "rel_load_latest_same_daytype",
+        "perm_mae_increase_mean_mw": 16.9515,
+        "tree_impurity_importance": 0.30625
+      },
+      {
+        "feature": "rel_load_lag_48h",
+        "perm_mae_increase_mean_mw": 6.6124,
+        "tree_impurity_importance": 0.11577
+      },
+      {
+        "feature": "rel_load_prev_week_same_hour",
+        "perm_mae_increase_mean_mw": 3.3172,
+        "tree_impurity_importance": 0.09066
+      },
+      {
+        "feature": "rel_load_at_issue",
+        "perm_mae_increase_mean_mw": 1.324,
+        "tree_impurity_importance": 0.00334
+      }
+    ],
+    "zero_or_least_impact_count_le_0": 13,
+    "group_importance_2025": [
+      {
+        "feature_group": "Historical Load Ratios (5 cols)",
+        "n_features": 5,
+        "group_perm_mae_increase_mw": 67.636,
+        "group_perm_mae_std_mw": 0.6289
+      },
+      {
+        "feature_group": "Calendar, Weekday & Holidays (14 cols)",
+        "n_features": 14,
+        "group_perm_mae_increase_mw": 2.5569,
+        "group_perm_mae_std_mw": 0.0519
+      },
+      {
+        "feature_group": "Raw Historical & Rolling Load MW (20 cols)",
+        "n_features": 20,
+        "group_perm_mae_increase_mw": 1.7038,
+        "group_perm_mae_std_mw": 0.0365
+      },
+      {
+        "feature_group": "Pre-Issue Weather & Degree-Hours (15 cols)",
+        "n_features": 15,
+        "group_perm_mae_increase_mw": 0.6595,
+        "group_perm_mae_std_mw": 0.0361
+      },
+      {
+        "feature_group": "Cyclical Encodings (8 cols)",
+        "n_features": 8,
+        "group_perm_mae_increase_mw": 0.3988,
+        "group_perm_mae_std_mw": 0.0221
+      },
+      {
+        "feature_group": "Forecast Horizon Indicator (1 col)",
+        "n_features": 1,
+        "group_perm_mae_increase_mw": 0.1864,
+        "group_perm_mae_std_mw": 0.0053
+      }
+    ],
+    "importance_rank_correlations": {
+      "spearman_2024_vs_2025": 0.6398,
+      "spearman_2025_vs_Winter": 0.6632,
+      "spearman_2025_vs_Summer": 0.7174,
+      "spearman_2025_vs_Monsoon": 0.7066,
+      "spearman_2025_vs_Post-monsoon": 0.6633
+    },
+    "interaction_summary": {
+      "rel_prev_day_x_same_daytype_grid_range": [
+        0.7811,
+        1.215
+      ],
+      "hour_x_temp_at_issue_grid_range": [
+        0.9877,
+        0.9963
+      ]
+    }
+  },
+  "figure_paths": {
+    "01_test_leaderboard_and_generalization": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/final_evaluation/01_test_leaderboard_and_generalization.png",
+    "02_test_forecasts_and_peaks_2025": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/final_evaluation/02_test_forecasts_and_peaks_2025.png",
+    "03_test_stability_and_bias": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/final_evaluation/03_test_stability_and_bias.png",
+    "04_explainability_feature_importance": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/final_evaluation/04_explainability_feature_importance.png",
+    "05_explainability_periods_and_interactions": "/Users/abhay/Desktop/My Personal/day-ahead-load-forecaster/reports/figures/final_evaluation/05_explainability_periods_and_interactions.png"
+  }
+}

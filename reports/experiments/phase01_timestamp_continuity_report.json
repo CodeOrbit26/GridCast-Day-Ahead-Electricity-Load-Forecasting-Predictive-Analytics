@@ -1,0 +1,12 @@
+{
+  "start_timestamp": "2023-01-01T00:00:00+05:30",
+  "end_timestamp": "2025-12-31T23:00:00+05:30",
+  "expected_hourly_intervals": 26304,
+  "observed_rows": 26304,
+  "missing_hourly_intervals_count": 0,
+  "missing_intervals": [],
+  "is_monotonic_increasing": true,
+  "irregular_step_count": 0,
+  "inferred_frequency": "h",
+  "status": "PASS"
+}

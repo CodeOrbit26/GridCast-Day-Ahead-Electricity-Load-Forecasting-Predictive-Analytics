@@ -1,0 +1,5 @@
+label,family,tuned,cv_total_fit_seconds,MAE (MW),RMSE (MW),MAPE (%),WAPE (%),sMAPE (%),MBE (MW),R2
+Tuned Exact GBR (Trial #24),GradientBoostingRegressor,True,103.012,11.554,15.086,2.82,2.82,2.832,-2.314,0.9704
+Untuned HistGBR (Phase 06),HistGradientBoostingRegressor,False,11.22,11.608,15.167,2.831,2.833,2.841,-2.309,0.9701
+Untuned Exact GBR (Phase 06),GradientBoostingRegressor,False,144.097,11.774,15.346,2.884,2.874,2.892,-1.892,0.9693
+Baseline: seasonal_naive_daytype,Reference,False,0.0,15.527,20.74,3.884,3.79,3.877,-0.193,0.944

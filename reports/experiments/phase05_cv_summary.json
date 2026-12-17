@@ -1,0 +1,290 @@
+{
+  "pipeline_phase": "Phase 05 \u2014 Time-Series Cross-Validation",
+  "splitter": "DayAheadExpandingCV (calendar-day aligned, issue-time cutoff guarded)",
+  "issue_hour": 23,
+  "n_folds": 6,
+  "train_pool_range": [
+    "2023-01-31T00:00:00+05:30",
+    "2024-12-31T23:00:00+05:30"
+  ],
+  "total_oof_rows": 8784,
+  "total_oof_observed_rows": 8774,
+  "holdout_2025_untouched": true,
+  "folds_metadata": [
+    {
+      "fold_id": 1,
+      "period_label": "Fold 1: Jan-Feb 2024 (Winter)",
+      "issue_hour": 23,
+      "forecast_horizon_hours": 24,
+      "train_start": "2023-01-31T00:00:00+05:30",
+      "train_end": "2023-12-31T23:00:00+05:30",
+      "first_issue_ts": "2023-12-31T23:00:00+05:30",
+      "last_issue_ts": "2024-02-28T23:00:00+05:30",
+      "val_start": "2024-01-01T00:00:00+05:30",
+      "val_end": "2024-02-29T23:00:00+05:30",
+      "gap_hours": 0,
+      "n_train_rows": 8040,
+      "n_train_observed": 8013,
+      "n_val_rows": 1440,
+      "n_val_observed": 1440,
+      "n_val_days": 60,
+      "min_history_days": 335
+    },
+    {
+      "fold_id": 2,
+      "period_label": "Fold 2: Mar-Apr 2024 (Spring/Summer)",
+      "issue_hour": 23,
+      "forecast_horizon_hours": 24,
+      "train_start": "2023-01-31T00:00:00+05:30",
+      "train_end": "2024-02-29T23:00:00+05:30",
+      "first_issue_ts": "2024-02-29T23:00:00+05:30",
+      "last_issue_ts": "2024-04-29T23:00:00+05:30",
+      "val_start": "2024-03-01T00:00:00+05:30",
+      "val_end": "2024-04-30T23:00:00+05:30",
+      "gap_hours": 0,
+      "n_train_rows": 9480,
+      "n_train_observed": 9453,
+      "n_val_rows": 1464,
+      "n_val_observed": 1462,
+      "n_val_days": 61,
+      "min_history_days": 395
+    },
+    {
+      "fold_id": 3,
+      "period_label": "Fold 3: May-Jun 2024 (Heat/Pre-Monsoon)",
+      "issue_hour": 23,
+      "forecast_horizon_hours": 24,
+      "train_start": "2023-01-31T00:00:00+05:30",
+      "train_end": "2024-04-30T23:00:00+05:30",
+      "first_issue_ts": "2024-04-30T23:00:00+05:30",
+      "last_issue_ts": "2024-06-29T23:00:00+05:30",
+      "val_start": "2024-05-01T00:00:00+05:30",
+      "val_end": "2024-06-30T23:00:00+05:30",
+      "gap_hours": 0,
+      "n_train_rows": 10944,
+      "n_train_observed": 10915,
+      "n_val_rows": 1464,
+      "n_val_observed": 1461,
+      "n_val_days": 61,
+      "min_history_days": 456
+    },
+    {
+      "fold_id": 4,
+      "period_label": "Fold 4: Jul-Aug 2024 (Core Monsoon)",
+      "issue_hour": 23,
+      "forecast_horizon_hours": 24,
+      "train_start": "2023-01-31T00:00:00+05:30",
+      "train_end": "2024-06-30T23:00:00+05:30",
+      "first_issue_ts": "2024-06-30T23:00:00+05:30",
+      "last_issue_ts": "2024-08-30T23:00:00+05:30",
+      "val_start": "2024-07-01T00:00:00+05:30",
+      "val_end": "2024-08-31T23:00:00+05:30",
+      "gap_hours": 0,
+      "n_train_rows": 12408,
+      "n_train_observed": 12376,
+      "n_val_rows": 1488,
+      "n_val_observed": 1488,
+      "n_val_days": 62,
+      "min_history_days": 517
+    },
+    {
+      "fold_id": 5,
+      "period_label": "Fold 5: Sep-Oct 2024 (Post-Monsoon)",
+      "issue_hour": 23,
+      "forecast_horizon_hours": 24,
+      "train_start": "2023-01-31T00:00:00+05:30",
+      "train_end": "2024-08-31T23:00:00+05:30",
+      "first_issue_ts": "2024-08-31T23:00:00+05:30",
+      "last_issue_ts": "2024-10-30T23:00:00+05:30",
+      "val_start": "2024-09-01T00:00:00+05:30",
+      "val_end": "2024-10-31T23:00:00+05:30",
+      "gap_hours": 0,
+      "n_train_rows": 13896,
+      "n_train_observed": 13864,
+      "n_val_rows": 1464,
+      "n_val_observed": 1464,
+      "n_val_days": 61,
+      "min_history_days": 579
+    },
+    {
+      "fold_id": 6,
+      "period_label": "Fold 6: Nov-Dec 2024 (Winter Peak)",
+      "issue_hour": 23,
+      "forecast_horizon_hours": 24,
+      "train_start": "2023-01-31T00:00:00+05:30",
+      "train_end": "2024-10-31T23:00:00+05:30",
+      "first_issue_ts": "2024-10-31T23:00:00+05:30",
+      "last_issue_ts": "2024-12-30T23:00:00+05:30",
+      "val_start": "2024-11-01T00:00:00+05:30",
+      "val_end": "2024-12-31T23:00:00+05:30",
+      "gap_hours": 0,
+      "n_train_rows": 15360,
+      "n_train_observed": 15328,
+      "n_val_rows": 1464,
+      "n_val_observed": 1459,
+      "n_val_days": 61,
+      "min_history_days": 640
+    }
+  ],
+  "market_cutoff_12h_gap_check": [
+    {
+      "fold_id": 1,
+      "train_end": "2023-12-31T12:00:00+05:30",
+      "first_issue_ts": "2023-12-31T12:00:00+05:30",
+      "val_start": "2024-01-01T00:00:00+05:30",
+      "gap_hours": 11
+    },
+    {
+      "fold_id": 2,
+      "train_end": "2024-02-29T12:00:00+05:30",
+      "first_issue_ts": "2024-02-29T12:00:00+05:30",
+      "val_start": "2024-03-01T00:00:00+05:30",
+      "gap_hours": 11
+    },
+    {
+      "fold_id": 3,
+      "train_end": "2024-04-30T12:00:00+05:30",
+      "first_issue_ts": "2024-04-30T12:00:00+05:30",
+      "val_start": "2024-05-01T00:00:00+05:30",
+      "gap_hours": 11
+    },
+    {
+      "fold_id": 4,
+      "train_end": "2024-06-30T12:00:00+05:30",
+      "first_issue_ts": "2024-06-30T12:00:00+05:30",
+      "val_start": "2024-07-01T00:00:00+05:30",
+      "gap_hours": 11
+    },
+    {
+      "fold_id": 5,
+      "train_end": "2024-08-31T12:00:00+05:30",
+      "first_issue_ts": "2024-08-31T12:00:00+05:30",
+      "val_start": "2024-09-01T00:00:00+05:30",
+      "gap_hours": 11
+    },
+    {
+      "fold_id": 6,
+      "train_end": "2024-10-31T12:00:00+05:30",
+      "first_issue_ts": "2024-10-31T12:00:00+05:30",
+      "val_start": "2024-11-01T00:00:00+05:30",
+      "gap_hours": 11
+    }
+  ],
+  "model_cv_summary": {
+    "seasonal_naive_daytype": {
+      "pooled_oof_metrics": {
+        "MAE (MW)": 15.527,
+        "RMSE (MW)": 20.74,
+        "MAPE (%)": 3.884,
+        "WAPE (%)": 3.79,
+        "sMAPE (%)": 3.877,
+        "MBE (MW)": -0.193,
+        "R2": 0.944
+      },
+      "mean_across_folds": {
+        "MAE (MW)": 15.524,
+        "RMSE (MW)": 20.649,
+        "MAPE (%)": 3.88,
+        "WAPE (%)": 3.834,
+        "sMAPE (%)": 3.874,
+        "MBE (MW)": -0.188
+      },
+      "std_across_folds": {
+        "MAE (MW)": 0.916,
+        "MAPE (%)": 0.507
+      }
+    },
+    "prev_day_same_hour": {
+      "pooled_oof_metrics": {
+        "MAE (MW)": 16.672,
+        "RMSE (MW)": 21.671,
+        "MAPE (%)": 4.116,
+        "WAPE (%)": 4.069,
+        "sMAPE (%)": 4.116,
+        "MBE (MW)": -0.119,
+        "R2": 0.9389
+      },
+      "mean_across_folds": {
+        "MAE (MW)": 16.677,
+        "RMSE (MW)": 21.595,
+        "MAPE (%)": 4.115,
+        "WAPE (%)": 4.087,
+        "sMAPE (%)": 4.115,
+        "MBE (MW)": -0.118
+      },
+      "std_across_folds": {
+        "MAE (MW)": 1.469,
+        "MAPE (%)": 0.218
+      }
+    },
+    "prev_week_same_hour": {
+      "pooled_oof_metrics": {
+        "MAE (MW)": 19.057,
+        "RMSE (MW)": 24.485,
+        "MAPE (%)": 4.792,
+        "WAPE (%)": 4.652,
+        "sMAPE (%)": 4.792,
+        "MBE (MW)": -0.41,
+        "R2": 0.922
+      },
+      "mean_across_folds": {
+        "MAE (MW)": 19.041,
+        "RMSE (MW)": 24.327,
+        "MAPE (%)": 4.784,
+        "WAPE (%)": 4.731,
+        "sMAPE (%)": 4.784,
+        "MBE (MW)": -0.402
+      },
+      "std_across_folds": {
+        "MAE (MW)": 2.127,
+        "MAPE (%)": 0.957
+      }
+    },
+    "ridge_raw_mw": {
+      "pooled_oof_metrics": {
+        "MAE (MW)": 14.84,
+        "RMSE (MW)": 19.979,
+        "MAPE (%)": 3.535,
+        "WAPE (%)": 3.622,
+        "sMAPE (%)": 3.6,
+        "MBE (MW)": -7.163,
+        "R2": 0.948
+      },
+      "mean_across_folds": {
+        "MAE (MW)": 14.892,
+        "RMSE (MW)": 18.351,
+        "MAPE (%)": 3.543,
+        "WAPE (%)": 3.567,
+        "sMAPE (%)": 3.609,
+        "MBE (MW)": -7.233
+      },
+      "std_across_folds": {
+        "MAE (MW)": 8.558,
+        "MAPE (%)": 1.653
+      }
+    },
+    "ridge_ratio": {
+      "pooled_oof_metrics": {
+        "MAE (MW)": 15.404,
+        "RMSE (MW)": 21.119,
+        "MAPE (%)": 3.653,
+        "WAPE (%)": 3.76,
+        "sMAPE (%)": 3.728,
+        "MBE (MW)": -7.545,
+        "R2": 0.9419
+      },
+      "mean_across_folds": {
+        "MAE (MW)": 15.464,
+        "RMSE (MW)": 19.041,
+        "MAPE (%)": 3.663,
+        "WAPE (%)": 3.689,
+        "sMAPE (%)": 3.739,
+        "MBE (MW)": -7.624
+      },
+      "std_across_folds": {
+        "MAE (MW)": 9.715,
+        "MAPE (%)": 1.893
+      }
+    }
+  }
+}

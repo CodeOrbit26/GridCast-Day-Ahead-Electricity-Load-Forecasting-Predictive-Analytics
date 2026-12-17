@@ -1,0 +1,5 @@
+holiday_status,n_hours,actual_mean_mw,pred_mean_mw,actual_max_mw,MAE (MW),RMSE (MW),MAPE (%),WAPE (%),MBE (MW),P95 AbsErr (MW),Max AbsErr (MW),Raw-MW HistGBR MAE (MW),Seasonal Naive MAE (MW),Gain vs Naive (%)
+Regular Day,8241,430.138,427.15,675.0,11.842,15.235,2.755,2.753,-2.988,29.915,68.48,12.334,14.778,19.87
+Day-Before-Holiday,168,427.924,429.252,639.4,10.21,13.015,2.414,2.386,1.328,24.55,42.307,11.092,15.333,33.41
+Holiday,168,398.567,400.235,581.0,10.676,14.241,2.676,2.679,1.668,29.781,48.965,13.294,43.01,75.18
+Day-After-Holiday,168,442.86,429.349,636.8,16.315,22.36,3.639,3.684,-13.511,45.996,80.635,17.619,18.99,14.09
