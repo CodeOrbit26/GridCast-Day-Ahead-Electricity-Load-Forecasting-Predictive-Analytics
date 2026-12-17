@@ -249,13 +249,61 @@ def get_error_analysis(dataset: Literal["cv2024", "test2025"] = "cv2024") -> Err
         reg_df = pd.read_csv(EXPERIMENTS_DIR / "phase08_error_by_demand_regime.csv")
         scope_desc = str(p8_sum["evaluation_scope"])
         overall = _snapshot_from_dict(p8_sum["overall_metrics_tuned_best"])
+        worst_days_title = "Worst-Performing Forecast Days (2024 Expanding CV Case Studies)"
+        worst_days = [
+            WorstDayCase(
+                date=str(r["date"]),
+                fold_id=int(r["fold_id"]),
+                season=str(r["season"]),
+                weekday=str(r["weekday"]),
+                is_holiday=int(r["is_holiday"]),
+                mae_mw=float(r["MAE (MW)"]),
+                wape_pct=float(r["WAPE (%)"]),
+                mbe_mw=float(r["MBE (MW)"]),
+                max_abs_err_mw=float(r["Max AbsErr (MW)"]),
+                daily_temp_delta_c=_safe_float(r["daily_temp_delta_c"]),
+                day_load_jump_mw=_safe_float(r["day_load_jump_mw"]),
+                actual_peak_mw=_safe_float(r.get("actual_max_mw")),
+                pred_peak_mw=None,
+                failure_category=str(r["failure_category"]),
+                proven_evidence=str(r["proven_evidence"]),
+            )
+            for r in worst_df.to_dict(orient="records")
+        ]
     else:
         hor_df = pd.read_csv(EXPERIMENTS_DIR / "phase09_test_horizon_metrics.csv")
         wk_df = pd.read_csv(EXPERIMENTS_DIR / "phase09_test_weekday_metrics.csv")
         mo_df = pd.read_csv(EXPERIMENTS_DIR / "phase09_test_monthly_metrics.csv")
         reg_df = pd.read_csv(EXPERIMENTS_DIR / "phase09_test_peak_regimes.csv")
+        daily_2025_df = pd.read_csv(EXPERIMENTS_DIR / "phase09_test_daily_metrics_2025.csv")
+        top12_2025 = daily_2025_df.sort_values("MAE (MW)", ascending=False).head(12)
         scope_desc = "2025 Untouched Holdout Evaluation — Frozen Tuned Exact GBR Trial #24 (8,745 observed hours)"
         overall = _snapshot_from_dict(p9_sum["final_test_metrics_tuned_best"])
+        worst_days_title = "Worst-Performing Forecast Days (2025 Holdout Daily Verification)"
+        worst_days = [
+            WorstDayCase(
+                date=str(r["date"]),
+                fold_id=None,
+                season=str(r["season"]),
+                weekday=str(r["weekday"]),
+                is_holiday=int(r["is_holiday"]),
+                mae_mw=float(r["MAE (MW)"]),
+                wape_pct=float(r["WAPE (%)"]),
+                mbe_mw=float(r["MBE (MW)"]),
+                max_abs_err_mw=float(r["Max AbsErr (MW)"]),
+                daily_temp_delta_c=None,
+                day_load_jump_mw=None,
+                actual_peak_mw=_safe_float(r["actual_peak_mw"]),
+                pred_peak_mw=_safe_float(r["pred_peak_mw"]),
+                failure_category="Holdout Daily Variance (Weather Delta Unavailable in Phase 09 Table)",
+                proven_evidence=(
+                    f"Actual peak {float(r['actual_peak_mw']):.1f} MW at {int(r['actual_peak_hour']):02d}:00 vs. "
+                    f"predicted {float(r['pred_peak_mw']):.1f} MW at {int(r['pred_peak_hour']):02d}:00 "
+                    f"(MBE {float(r['MBE (MW)']):+.2f} MW, vs. baseline MAE {float(r['Seasonal Naive MAE (MW)']):.2f} MW)."
+                ),
+            )
+            for r in top12_2025.to_dict(orient="records")
+        ]
 
     by_hour = _rows_to_slice_points(
         hor_df.sort_values("hour"),
@@ -274,25 +322,6 @@ def get_error_analysis(dataset: Literal["cv2024", "test2025"] = "cv2024") -> Err
         label_formatter=lambda m: MONTH_NAMES[int(m) - 1],
     )
     by_regime = _rows_to_slice_points(reg_df, "demand_regime")
-
-    worst_days = [
-        WorstDayCase(
-            date=str(r["date"]),
-            fold_id=int(r["fold_id"]),
-            season=str(r["season"]),
-            weekday=str(r["weekday"]),
-            is_holiday=int(r["is_holiday"]),
-            mae_mw=float(r["MAE (MW)"]),
-            wape_pct=float(r["WAPE (%)"]),
-            mbe_mw=float(r["MBE (MW)"]),
-            max_abs_err_mw=float(r["Max AbsErr (MW)"]),
-            daily_temp_delta_c=float(r["daily_temp_delta_c"]),
-            day_load_jump_mw=float(r["day_load_jump_mw"]),
-            failure_category=str(r["failure_category"]),
-            proven_evidence=str(r["proven_evidence"]),
-        )
-        for r in worst_df.to_dict(orient="records")
-    ]
 
     attribution = [
         AttributionBucket(
@@ -315,6 +344,8 @@ def get_error_analysis(dataset: Literal["cv2024", "test2025"] = "cv2024") -> Err
         by_month=by_month,
         by_demand_regime=by_regime,
         peak_exceedance_2025=p9_sum.get("peak_exceedance_2025_vs_2024"),
-        worst_days_2024=worst_days,
+        worst_days_title=worst_days_title,
+        worst_days=worst_days,
+        attribution_scope_note="Audit-verified driver decomposition computed strictly on 2024 Expanding CV OOF errors (holdout-clean).",
         extreme_error_attribution_2024=attribution,
     )

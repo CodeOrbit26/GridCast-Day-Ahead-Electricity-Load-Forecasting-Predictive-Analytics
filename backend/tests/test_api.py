@@ -17,6 +17,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from backend.app.main import app  # noqa: E402
 from backend.app.schemas import ForecastRequest  # noqa: E402
+from backend.app.security import FORECAST_RATE_LIMITER, sanitize_error_detail  # noqa: E402
 from backend.app.services.forecaster import run_day_ahead_forecast_service  # noqa: E402
 from backend.app.services.model_registry import DEFAULT_MODEL_ID, MODEL_REGISTRY  # noqa: E402
 
@@ -27,11 +28,17 @@ class TestBackendAPI(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         MODEL_REGISTRY.warmup_default()
+        FORECAST_RATE_LIMITER.reset()
         cls.client = TestClient(app)
+
+    def setUp(self) -> None:
+        FORECAST_RATE_LIMITER.reset()
 
     def test_health_and_models_expose_no_filesystem_paths(self) -> None:
         r_health = self.client.get("/api/health")
         self.assertEqual(r_health.status_code, 200)
+        self.assertEqual(r_health.headers.get("x-content-type-options"), "nosniff")
+        self.assertEqual(r_health.headers.get("x-frame-options"), "DENY")
         health = r_health.json()
         self.assertEqual(health["status"], "ok")
         self.assertEqual(health["default_model_id"], DEFAULT_MODEL_ID)
@@ -68,8 +75,13 @@ class TestBackendAPI(unittest.TestCase):
             self.assertEqual(len(err["by_weekday"]), 7)
             self.assertEqual(len(err["by_month"]), 12)
             self.assertEqual(len(err["by_demand_regime"]), 4)
-            self.assertGreaterEqual(len(err["worst_days_2024"]), 10)
+            self.assertGreaterEqual(len(err["worst_days"]), 10)
             self.assertGreaterEqual(len(err["extreme_error_attribution_2024"]), 6)
+            if dataset == "test2025":
+                self.assertIsNone(err["worst_days"][0]["fold_id"])
+                self.assertIsNone(err["worst_days"][0]["daily_temp_delta_c"])
+            else:
+                self.assertIsNotNone(err["worst_days"][0]["fold_id"])
 
     def test_post_forecast_all_models_including_multioutput_and_raw_mw(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -122,9 +134,24 @@ class TestBackendAPI(unittest.TestCase):
             self.assertEqual(res.issue_timestamp, "2025-07-14T23:00:00+05:30")
             self.assertEqual(len(res.predictions), 24)
 
-        # Invalid history id path traversal check -> 400 or 404
+        # Invalid history id path traversal check -> 400
         r_trav = self.client.get("/api/forecast/history/bad..id")
         self.assertEqual(r_trav.status_code, 400)
+
+        # Path sanitizer strips local directories cleanly
+        redacted = sanitize_error_detail("Missing artifact: /Users/abhay/secret/model.joblib")
+        self.assertNotIn("/Users/", redacted)
+        self.assertIn("<server-path>", redacted)
+
+    def test_forecast_rate_limit_enforced_with_429_and_retry_after(self) -> None:
+        with patch.object(FORECAST_RATE_LIMITER, "max_requests", 2):
+            FORECAST_RATE_LIMITER.reset()
+            for _ in range(2):
+                r_ok = self.client.post("/api/forecast", json={"forecast_date": "2026-01-05"})
+                self.assertEqual(r_ok.status_code, 400)  # domain error after rate check
+            r_limited = self.client.post("/api/forecast", json={"forecast_date": "2026-01-05"})
+            self.assertEqual(r_limited.status_code, 429)
+            self.assertIn("Retry-After", r_limited.headers)
 
 
 if __name__ == "__main__":

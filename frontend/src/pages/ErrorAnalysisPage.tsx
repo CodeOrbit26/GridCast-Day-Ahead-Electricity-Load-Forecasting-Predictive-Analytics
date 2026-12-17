@@ -47,8 +47,8 @@ export function ErrorAnalysisPage() {
   const filteredWorstDays = useMemo(() => {
     if (!data) return [];
     const q = searchDay.trim().toLowerCase();
-    if (!q) return data.worst_days_2024;
-    return data.worst_days_2024.filter(
+    if (!q) return data.worst_days;
+    return data.worst_days.filter(
       (d) =>
         d.date.toLowerCase().includes(q) ||
         d.season.toLowerCase().includes(q) ||
@@ -246,7 +246,7 @@ export function ErrorAnalysisPage() {
             <h3 className="text-sm font-semibold text-slate-900">
               Extreme Error Root-Cause Attribution (2024 CV, |Err| &gt;= 40 MW, N=136)
             </h3>
-            <p className="text-xs text-slate-500">Mutually exclusive failure driver assignment from Phase 08 diagnostics</p>
+            <p className="text-xs text-slate-500">{data.attribution_scope_note}</p>
           </div>
           <div className="divide-y divide-slate-100">
             {attribution40.map((b) => (
@@ -276,8 +276,8 @@ export function ErrorAnalysisPage() {
       <section className="rounded-lg border border-slate-200 bg-white">
         <div className="flex flex-col gap-2.5 border-b border-slate-200 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">Worst-Performing Forecast Days (2024 CV Case Studies)</h3>
-            <p className="text-xs text-slate-500">Audited daily failures with verified Day-D weather/holiday telemetry evidence</p>
+            <h3 className="text-sm font-semibold text-slate-900">{data.worst_days_title}</h3>
+            <p className="text-xs text-slate-500">Audited daily failures computed strictly from saved evaluation tables</p>
           </div>
           <input
             type="search"
@@ -311,7 +311,13 @@ export function ErrorAnalysisPage() {
                   </td>
                   <td className="px-4 py-2.5 text-right font-mono">{d.max_abs_err_mw.toFixed(1)} MW</td>
                   <td className="px-4 py-2.5 text-right font-mono">
-                    {d.daily_temp_delta_c >= 0 ? `+${d.daily_temp_delta_c.toFixed(2)}` : d.daily_temp_delta_c.toFixed(2)}°C
+                    {d.daily_temp_delta_c !== null ? (
+                      d.daily_temp_delta_c >= 0
+                        ? `+${d.daily_temp_delta_c.toFixed(2)}°C`
+                        : `${d.daily_temp_delta_c.toFixed(2)}°C`
+                    ) : (
+                      <span className="text-slate-400">N/A</span>
+                    )}
                   </td>
                   <td className="px-4 py-2.5">
                     <p className="font-medium text-slate-900">{d.failure_category}</p>

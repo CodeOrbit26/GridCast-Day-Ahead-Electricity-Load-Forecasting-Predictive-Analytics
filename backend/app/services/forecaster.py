@@ -21,6 +21,22 @@ from src.forecasting.pipeline import (
 from backend.app.schemas import ForecastRequest, ForecastResponse, ForecastSummary, HourlyPrediction
 from backend.app.services.model_registry import MODEL_REGISTRY, ModelRegistry
 
+MAX_SAVED_FORECASTS = 60
+
+
+def _prune_old_forecasts(out_dir: Path, keep_limit: int = MAX_SAVED_FORECASTS) -> None:
+    """Keep disk usage bounded on hosted containers by retaining newest forecast pairs."""
+    meta_files = sorted(
+        out_dir.glob("forecast_*_metadata.json"),
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
+    for stale_meta in meta_files[keep_limit:]:
+        stem = stale_meta.name[: -len("_metadata.json")]
+        stale_csv = out_dir / f"{stem}.csv"
+        stale_meta.unlink(missing_ok=True)
+        stale_csv.unlink(missing_ok=True)
+
 
 def run_day_ahead_forecast_service(
     req: ForecastRequest,
@@ -131,6 +147,7 @@ def run_day_ahead_forecast_service(
             "forecast_summary": output_validation,
         }
         meta_out.write_text(json.dumps(metadata_payload, indent=2) + "\n", encoding="utf-8")
+        _prune_old_forecasts(out_dir)
 
     predictions = [
         HourlyPrediction(

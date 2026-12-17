@@ -198,7 +198,7 @@ class ErrorSlicePoint(BaseModel):
 
 class WorstDayCase(BaseModel):
     date: str
-    fold_id: int
+    fold_id: int | None = None
     season: str
     weekday: str
     is_holiday: int
@@ -206,8 +206,10 @@ class WorstDayCase(BaseModel):
     wape_pct: float
     mbe_mw: float
     max_abs_err_mw: float
-    daily_temp_delta_c: float
-    day_load_jump_mw: float
+    daily_temp_delta_c: float | None = None
+    day_load_jump_mw: float | None = None
+    actual_peak_mw: float | None = None
+    pred_peak_mw: float | None = None
     failure_category: str
     proven_evidence: str
 
@@ -230,5 +232,7 @@ class ErrorAnalysisResponse(BaseModel):
     by_month: list[ErrorSlicePoint]
     by_demand_regime: list[ErrorSlicePoint]
     peak_exceedance_2025: dict[str, Any] | None = None
-    worst_days_2024: list[WorstDayCase]
+    worst_days_title: str
+    worst_days: list[WorstDayCase]
+    attribution_scope_note: str
     extreme_error_attribution_2024: list[AttributionBucket]

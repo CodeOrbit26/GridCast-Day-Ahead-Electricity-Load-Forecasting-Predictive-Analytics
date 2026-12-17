@@ -175,6 +175,8 @@ export function ModelsPage() {
                 <th className="px-4 py-2.5 text-right">2025 MAE</th>
                 <th className="px-4 py-2.5 text-right">2025 RMSE</th>
                 <th className="px-4 py-2.5 text-right">WAPE (%)</th>
+                <th className="px-4 py-2.5 text-right">MBE (MW)</th>
+                <th className="px-4 py-2.5 text-right">R²</th>
                 <th className="px-4 py-2.5 text-right">2024 CV MAE</th>
                 <th className="px-4 py-2.5 text-right">CV Fit (s)</th>
                 <th className="px-4 py-2.5 text-right">Full Fit (s)</th>
@@ -198,14 +200,16 @@ export function ModelsPage() {
                   <td className="px-4 py-2.5 text-right font-mono text-slate-900">{row.mae_mw.toFixed(3)}</td>
                   <td className="px-4 py-2.5 text-right font-mono">{row.rmse_mw.toFixed(3)}</td>
                   <td className="px-4 py-2.5 text-right font-mono">{row.wape_pct.toFixed(3)}%</td>
+                  <td className="px-4 py-2.5 text-right font-mono">{row.mbe_mw.toFixed(3)}</td>
+                  <td className="px-4 py-2.5 text-right font-mono">{row.r2.toFixed(4)}</td>
                   <td className="px-4 py-2.5 text-right font-mono text-slate-600">
-                    {row.cv_2024_mae_mw !== null ? row.cv_2024_mae_mw.toFixed(3) : "—"}
+                    {row.cv_2024_mae_mw !== null ? row.cv_2024_mae_mw.toFixed(3) : <span className="text-slate-400">N/A</span>}
                   </td>
                   <td className="px-4 py-2.5 text-right font-mono text-slate-600">
-                    {row.cv_total_fit_seconds !== null ? `${row.cv_total_fit_seconds.toFixed(1)}s` : "—"}
+                    {row.cv_total_fit_seconds !== null ? `${row.cv_total_fit_seconds.toFixed(1)}s` : <span className="text-slate-400">N/A</span>}
                   </td>
                   <td className="px-4 py-2.5 text-right font-mono text-slate-600">
-                    {row.full_train_fit_seconds !== null ? `${row.full_train_fit_seconds.toFixed(2)}s` : "—"}
+                    {row.full_train_fit_seconds !== null ? `${row.full_train_fit_seconds.toFixed(2)}s` : <span className="text-slate-400">N/A</span>}
                   </td>
                 </tr>
               ))}

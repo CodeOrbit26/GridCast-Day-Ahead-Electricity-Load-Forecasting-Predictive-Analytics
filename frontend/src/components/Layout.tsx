@@ -59,10 +59,10 @@ export function Layout({
       <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
         <div className="border-b border-slate-200 px-5 py-4">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-sky-700">
-            Grid Load Operations
+            GridCast Analytics
           </p>
           <h1 className="mt-0.5 text-base font-semibold tracking-tight text-slate-900">
-            Day-Ahead Forecaster
+            Day-Ahead Load Forecaster
           </h1>
         </div>
         <div className="flex-1">{navContent}</div>
@@ -90,9 +90,9 @@ export function Layout({
       <header className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-wider text-sky-700">
-            Grid Load Operations
+            GridCast Analytics
           </p>
-          <p className="text-sm font-semibold text-slate-900">Day-Ahead Forecaster</p>
+          <p className="text-sm font-semibold text-slate-900">Day-Ahead Load Forecaster</p>
         </div>
         <button
           type="button"

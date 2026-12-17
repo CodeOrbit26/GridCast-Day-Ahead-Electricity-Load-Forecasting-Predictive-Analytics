@@ -6,7 +6,7 @@ import json
 from functools import lru_cache
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
 
 from src.config import EXPERIMENTS_DIR, TIMEZONE
 from src.forecasting.pipeline import ForecastingError
@@ -20,10 +20,16 @@ from backend.app.schemas import (
     MetricsResponse,
     ModelsResponse,
 )
+from backend.app.security import (
+    FORECAST_RATE_LIMITER,
+    INFERENCE_SEMAPHORE,
+    extract_client_ip,
+    sanitize_error_detail,
+)
 from backend.app.services.analytics import build_metrics_response, get_error_analysis
 from backend.app.services.forecaster import run_day_ahead_forecast_service
 from backend.app.services.history import get_forecast_detail, list_forecast_history
-from backend.app.services.model_registry import DEFAULT_MODEL_ID, MODEL_REGISTRY
+from backend.app.services.model_registry import ARTIFACT_CATALOG, DEFAULT_MODEL_ID, MODEL_REGISTRY
 
 router = APIRouter(prefix="/api", tags=["day-ahead-load-forecaster"])
 
@@ -48,7 +54,7 @@ def get_health() -> HealthResponse:
         default_model_id=DEFAULT_MODEL_ID,
         default_model_loaded=default_loaded,
         inferable_models_count=len(MODEL_REGISTRY.get_inferable_ids()),
-        total_artifacts_count=len(MODEL_REGISTRY.list_models_response().models),
+        total_artifacts_count=len(ARTIFACT_CATALOG),
         dataset_rows=int(ds["rows"]),  # type: ignore[arg-type]
         history_start=str(ds["start"]),
         history_end=str(ds["end"]),
@@ -67,20 +73,32 @@ def get_metrics() -> MetricsResponse:
 
 
 @router.post("/forecast", response_model=ForecastResponse, summary="Generate leakage-safe 24-hour load forecast")
-def post_forecast(payload: ForecastRequest) -> ForecastResponse:
+def post_forecast(payload: ForecastRequest, request: Request) -> ForecastResponse:
+    client_ip = extract_client_ip(request)
+    FORECAST_RATE_LIMITER.check_or_raise(client_ip)
+
     if payload.model_id not in MODEL_REGISTRY.get_inferable_ids():
         raise HTTPException(
             status_code=400,
             detail=f"Model '{payload.model_id}' is unavailable for live inference. Select one of {sorted(MODEL_REGISTRY.get_inferable_ids())}.",
         )
+    acquired = INFERENCE_SEMAPHORE.acquire(blocking=True, timeout=5.0)
+    if not acquired:
+        raise HTTPException(
+            status_code=503,
+            detail="Inference worker pool is currently busy. Please retry shortly.",
+            headers={"Retry-After": "3"},
+        )
     try:
         return run_day_ahead_forecast_service(payload, registry=MODEL_REGISTRY, write_outputs=True)
     except ForecastingError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        raise HTTPException(status_code=400, detail=sanitize_error_detail(str(exc))) from exc
     except KeyError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        raise HTTPException(status_code=400, detail=sanitize_error_detail(str(exc))) from exc
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail="Requested model or dataset resource is unavailable.") from exc
+    finally:
+        INFERENCE_SEMAPHORE.release()
 
 
 @router.get("/forecast/history", response_model=ForecastHistoryListResponse, summary="List saved day-ahead forecasts")
@@ -97,7 +115,7 @@ def get_forecast_history_item(forecast_id: str) -> ForecastResponse:
     try:
         return get_forecast_detail(forecast_id)
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        raise HTTPException(status_code=400, detail=sanitize_error_detail(str(exc))) from exc
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=f"Forecast '{forecast_id}' not found.") from exc
 

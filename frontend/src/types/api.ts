@@ -189,7 +189,7 @@ export interface ErrorSlicePoint {
 
 export interface WorstDayCase {
   date: string;
-  fold_id: number;
+  fold_id: number | null;
   season: string;
   weekday: string;
   is_holiday: number;
@@ -197,8 +197,10 @@ export interface WorstDayCase {
   wape_pct: number;
   mbe_mw: number;
   max_abs_err_mw: number;
-  daily_temp_delta_c: number;
-  day_load_jump_mw: number;
+  daily_temp_delta_c: number | null;
+  day_load_jump_mw: number | null;
+  actual_peak_mw: number | null;
+  pred_peak_mw: number | null;
   failure_category: string;
   proven_evidence: string;
 }
@@ -221,6 +223,8 @@ export interface ErrorAnalysisResponse {
   by_month: ErrorSlicePoint[];
   by_demand_regime: ErrorSlicePoint[];
   peak_exceedance_2025: Record<string, number> | null;
-  worst_days_2024: WorstDayCase[];
+  worst_days_title: string;
+  worst_days: WorstDayCase[];
+  attribution_scope_note: string;
   extreme_error_attribution_2024: AttributionBucket[];
 }

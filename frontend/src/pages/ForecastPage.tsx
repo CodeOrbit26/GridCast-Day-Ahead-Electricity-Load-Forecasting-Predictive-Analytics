@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Download, Loader2, Play, ShieldCheck } from "lucide-react";
 import { apiClient, downloadForecastCsv } from "../api/client";
 import { DemandChart } from "../components/DemandChart";
-import { ErrorAlert, KpiStat, LoadingState } from "../components/StatusStates";
+import { EmptyState, ErrorAlert, KpiStat, LoadingState } from "../components/StatusStates";
 import type { ForecastResponse, ModelArtifactSummary } from "../types/api";
 
 const PRESET_DATES = [
@@ -54,11 +54,17 @@ export function ForecastPage() {
     async function init() {
       setModelsLoading(true);
       try {
-        const res = await apiClient.getModels();
+        const [res, hist] = await Promise.all([
+          apiClient.getModels(),
+          apiClient.getForecastHistory(),
+        ]);
         if (!active) return;
         setModels(res.models);
         setSelectedModelId(res.default_model_id);
-        await executeForecast("2026-01-01", res.default_model_id, 23, false);
+        if (hist.items.length > 0) {
+          const latest = await apiClient.getForecastDetail(hist.items[0].forecast_id);
+          if (active) setForecast(latest);
+        }
       } catch (err) {
         if (active) {
           setError(err instanceof Error ? err.message : "Could not load registered models.");
@@ -71,7 +77,7 @@ export function ForecastPage() {
     return () => {
       active = false;
     };
-  }, [executeForecast]);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -214,6 +220,13 @@ export function ForecastPage() {
       </form>
 
       {error && <ErrorAlert title="Forecast Rejected or Failed" message={error} />}
+
+      {!forecast && !running && (
+        <EmptyState
+          title="Ready to Generate Day-Ahead Forecast"
+          description="Choose a target calendar date and trained model above, then click Generate 24-Hour Forecast to execute leakage-safe inference."
+        />
+      )}
 
       {forecast && (
         <>
